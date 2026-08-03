@@ -114,6 +114,21 @@ export interface AppSuggestionRow {
   created_at: string;
 }
 
+export type AppReviewStatus = "approved" | "rejected";
+
+export interface AppReviewRow {
+  id: number;
+  app_id: string;
+  rating: number;
+  title: string | null;
+  body: string;
+  reviewer_name: string;
+  email: string | null;
+  user_session: string;
+  status: AppReviewStatus;
+  created_at: string;
+}
+
 export type SupporterTier = "supporter" | "power" | "patron" | "one_time";
 export type SupporterProvider = "bmac" | "stripe" | "paystack" | "manual";
 export type SupporterStatus = "active" | "cancelled" | "pending";
@@ -266,6 +281,15 @@ export interface Database {
         Row: AppSuggestionRow;
         Insert: Omit<AppSuggestionRow, "id" | "created_at"> & { created_at?: string };
         Update: Partial<Omit<AppSuggestionRow, "id">>;
+        Relationships: [];
+      };
+      app_reviews: {
+        Row: AppReviewRow;
+        Insert: Omit<AppReviewRow, "id" | "created_at" | "status"> & {
+          created_at?: string;
+          status?: AppReviewStatus;
+        };
+        Update: Partial<Omit<AppReviewRow, "id">>;
         Relationships: [];
       };
       supporters: {

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import {
   AppEventType,
+  AppReviewRow,
   BookmarkRow,
   DbResult,
   fail,
@@ -387,6 +388,107 @@ export async function logAppSuggestion(
     });
     if (error) return fail(error);
     return ok(true);
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+// --- app reviews -------------------------------------------------------------
+
+export interface AppReviewInput {
+  appId: string;
+  rating: number;
+  title?: string | null;
+  body: string;
+  reviewerName: string;
+  email?: string | null;
+}
+
+const ALREADY_REVIEWED_ERROR = "You've already reviewed this app from this device.";
+
+/** Auto-publishes on insert (status defaults to 'approved' at the DB level —
+ *  see lib/db/schema.sql section 20). One review per (appId, userSession);
+ *  a repeat submission hits the unique index and comes back as a friendly
+ *  "already reviewed" error rather than a raw Postgres conflict message —
+ *  there's deliberately no update path, see the schema comment for why. */
+export async function submitAppReview(
+  input: AppReviewInput,
+  userSession: string
+): Promise<DbResult<AppReviewRow>> {
+  try {
+    const rating = Math.round(input.rating);
+    if (rating < 1 || rating > 5) return fail("Rating must be between 1 and 5");
+    const body = input.body.trim();
+    if (!body) return fail("Review can't be empty");
+    const reviewerName = input.reviewerName.trim();
+    if (!reviewerName) return fail("Name is required");
+    if (!userSession) return fail("Missing session id");
+
+    const { data, error } = await supabase
+      .from("app_reviews")
+      .insert({
+        app_id: input.appId,
+        rating,
+        title: input.title?.trim() || null,
+        body,
+        reviewer_name: reviewerName,
+        email: input.email?.trim().toLowerCase() || null,
+        user_session: userSession,
+      })
+      .select()
+      .single();
+    if (error) {
+      // Postgres unique_violation
+      if ((error as { code?: string }).code === "23505") return fail(ALREADY_REVIEWED_ERROR);
+      return fail(error);
+    }
+    return ok(data);
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export async function getApprovedAppReviews(
+  appId: string,
+  limit: number = 50
+): Promise<DbResult<AppReviewRow[]>> {
+  try {
+    const { data, error } = await supabase
+      .from("app_reviews")
+      .select()
+      .eq("app_id", appId)
+      .eq("status", "approved")
+      .order("created_at", { ascending: false })
+      .limit(limit);
+    if (error) return fail(error);
+    return ok(data ?? []);
+  } catch (err) {
+    return fail(err);
+  }
+}
+
+export interface AppRatingAggregate {
+  appId: string;
+  average: number;
+  count: number;
+}
+
+export async function getAppRatingAggregate(appId: string): Promise<DbResult<AppRatingAggregate>> {
+  try {
+    const { data, error } = await supabase
+      .from("app_reviews")
+      .select("rating")
+      .eq("app_id", appId)
+      .eq("status", "approved");
+    if (error) return fail(error);
+    const ratings = data ?? [];
+    if (ratings.length === 0) return ok({ appId, average: 0, count: 0 });
+    const sum = ratings.reduce((acc, r) => acc + r.rating, 0);
+    return ok({
+      appId,
+      average: Number((sum / ratings.length).toFixed(2)),
+      count: ratings.length,
+    });
   } catch (err) {
     return fail(err);
   }

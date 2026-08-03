@@ -203,7 +203,10 @@ export function generateProductSchema(
  * emit fake rating schema. Offers are only included once pricing has been
  * verified (never while a field still holds the "VERIFY" placeholder).
  */
-export function generateAppSoftwareSchema(app: AppListing): object {
+export function generateAppSoftwareSchema(
+  app: AppListing,
+  rating?: { averageRating: number; ratingCount: number } | null
+): object {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -220,6 +223,21 @@ export function generateAppSoftwareSchema(app: AppListing): object {
             price: app.startingPrice.toFixed(2),
             priceCurrency: app.currency,
             url: app.website,
+          },
+        }
+      : {}),
+    // Real user reviews, not invented — only present once there are enough
+    // to be meaningful (see MIN_RATINGS_FOR_BADGE in lib/apps/appRating.ts).
+    // Google requires an aggregate rating declared in JSON-LD to also be
+    // visible on the page — see the star summary in AppReviews.tsx.
+    ...(rating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: rating.averageRating,
+            ratingCount: rating.ratingCount,
+            bestRating: 5,
+            worstRating: 1,
           },
         }
       : {}),

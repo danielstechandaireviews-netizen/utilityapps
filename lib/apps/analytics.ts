@@ -1,3 +1,4 @@
+import { getOrCreateAnonId } from "@/lib/anon-id";
 import { trackEvent } from "@/lib/gtag";
 import type { AppEventType } from "@/lib/supabase";
 import { detectDevice } from "@/lib/track";
@@ -146,6 +147,73 @@ export async function submitAppSuggestion(
       return { success: false, error: body.error ?? "Couldn't submit suggestion" };
     }
     trackEvent("app_suggestion_submitted", {});
+    return { success: true };
+  } catch {
+    return { success: false, error: "Network error" };
+  }
+}
+
+const REVIEWED_STORAGE_KEY = "utilityapps:app-reviewed";
+
+function readReviewedSet(): string[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(REVIEWED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Whether this device has already submitted a review for this app —
+ *  checked so the form doesn't ask twice, mirroring getExistingVote()
+ *  above. The DB is the real enforcement (unique index); this is purely
+ *  a friendlier client-side UX gate. */
+export function hasReviewedApp(appId: string): boolean {
+  return readReviewedSet().includes(appId);
+}
+
+export function markAppReviewed(appId: string): void {
+  if (typeof window === "undefined") return;
+  try {
+    const set = new Set(readReviewedSet());
+    set.add(appId);
+    window.localStorage.setItem(REVIEWED_STORAGE_KEY, JSON.stringify([...set]));
+  } catch {
+    // ignore
+  }
+}
+
+export interface AppReviewInput {
+  appId: string;
+  rating: number;
+  title?: string;
+  body: string;
+  reviewerName: string;
+  email?: string;
+}
+
+/** Submits a star rating + written review for an app listing. Real form
+ *  submission — the caller should await it and surface the result. One
+ *  review per (appId, device) via the same anon session id used elsewhere;
+ *  a repeat submission comes back as a 409 with a friendly error message. */
+export async function submitAppReview(
+  input: AppReviewInput
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    const res = await fetch("/api/apps/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...input, userSession: getOrCreateAnonId() }),
+    });
+    const body = (await res.json().catch(() => ({}))) as { success?: boolean; error?: string };
+    if (!res.ok || body.success === false) {
+      return { success: false, error: body.error ?? "Couldn't submit review" };
+    }
+    trackEvent("app_review_submitted", { app_id: input.appId, rating: input.rating });
+    markAppReviewed(input.appId);
     return { success: true };
   } catch {
     return { success: false, error: "Network error" };

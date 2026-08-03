@@ -253,6 +253,7 @@ const EMPTY_STATS: Omit<AdminStats, "source" | "fallbackReason"> = {
     helpful: [],
     topFilters: [],
     suggestions: [],
+    reviews: [],
     readable: false,
   },
 };

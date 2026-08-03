@@ -50,6 +50,19 @@ export interface AppSuggestionEntry {
   createdAt: string;
 }
 
+export interface AppReviewEntry {
+  id: number;
+  appId: string;
+  appName: string;
+  rating: number;
+  title: string | null;
+  body: string;
+  reviewerName: string;
+  email: string | null;
+  status: "approved" | "rejected";
+  createdAt: string;
+}
+
 export interface AppsAnalyticsSummary {
   /** Top 20 search queries, last 30 days. */
   topSearches: AppSearchSummary[];
@@ -65,6 +78,8 @@ export interface AppsAnalyticsSummary {
   topFilters: AppFilterStat[];
   /** Most recent 50 suggestions, all time. */
   suggestions: AppSuggestionEntry[];
+  /** Most recent 100 reviews, all statuses, all time — the moderation inbox. */
+  reviews: AppReviewEntry[];
   /** True when SUPABASE_SERVICE_ROLE_KEY is set and these tables were readable. */
   readable: boolean;
 }
@@ -77,6 +92,7 @@ export const EMPTY_APPS_ANALYTICS: AppsAnalyticsSummary = {
   helpful: [],
   topFilters: [],
   suggestions: [],
+  reviews: [],
   readable: false,
 };
 
@@ -102,6 +118,18 @@ interface SuggestionRow {
   created_at: string;
 }
 
+interface ReviewRow {
+  id: number;
+  app_id: string;
+  rating: number;
+  title: string | null;
+  body: string;
+  reviewer_name: string;
+  email: string | null;
+  status: "approved" | "rejected";
+  created_at: string;
+}
+
 export async function getAppsAnalytics(): Promise<AppsAnalyticsSummary> {
   try {
     const adminMod = await import("../supabaseAdmin").catch(() => null);
@@ -110,7 +138,7 @@ export async function getAppsAnalytics(): Promise<AppsAnalyticsSummary> {
 
     const since30 = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
 
-    const [searchesRes, eventsRes, suggestionsRes] = await Promise.all([
+    const [searchesRes, eventsRes, suggestionsRes, reviewsRes] = await Promise.all([
       adminClient
         .from("app_searches")
         .select("query, results_count, created_at")
@@ -128,6 +156,11 @@ export async function getAppsAnalytics(): Promise<AppsAnalyticsSummary> {
         .select("id, suggested_name, suggested_url, reason, email, created_at")
         .order("created_at", { ascending: false })
         .limit(50),
+      adminClient
+        .from("app_reviews")
+        .select("id, app_id, rating, title, body, reviewer_name, email, status, created_at")
+        .order("created_at", { ascending: false })
+        .limit(100),
     ]);
 
     // --- searches: top queries + zero-result queries ------------------------
@@ -214,6 +247,20 @@ export async function getAppsAnalytics(): Promise<AppsAnalyticsSummary> {
       })
     );
 
+    // --- reviews inbox — every status, so a bad one can be spotted and hidden
+    const reviews: AppReviewEntry[] = ((reviewsRes.data ?? []) as ReviewRow[]).map((row) => ({
+      id: row.id,
+      appId: row.app_id,
+      appName: getAppById(row.app_id)?.name ?? row.app_id,
+      rating: row.rating,
+      title: row.title,
+      body: row.body,
+      reviewerName: row.reviewer_name,
+      email: row.email,
+      status: row.status,
+      createdAt: row.created_at,
+    }));
+
     return {
       topSearches,
       zeroResultSearches,
@@ -222,10 +269,28 @@ export async function getAppsAnalytics(): Promise<AppsAnalyticsSummary> {
       helpful,
       topFilters,
       suggestions,
+      reviews,
       readable: true,
     };
   } catch (err) {
     console.error("[apps/analyticsAdmin]", err);
     return EMPTY_APPS_ANALYTICS;
   }
+}
+
+/** Flip a review to 'approved' or 'rejected' — a soft hide/restore, not a
+ *  delete, since app_reviews has no public UPDATE policy for the anon
+ *  client (see lib/db/schema.sql section 20) and must go through the
+ *  service-role client instead. */
+export async function moderateAppReview(
+  id: number,
+  status: "approved" | "rejected"
+): Promise<{ ok: boolean; error?: string }> {
+  const adminMod = await import("../supabaseAdmin").catch(() => null);
+  const adminClient = adminMod?.getSupabaseAdmin() ?? null;
+  if (!adminClient) return { ok: false, error: "SUPABASE_SERVICE_ROLE_KEY not configured" };
+
+  const { error } = await adminClient.from("app_reviews").update({ status }).eq("id", id);
+  if (error) return { ok: false, error: error.message };
+  return { ok: true };
 }

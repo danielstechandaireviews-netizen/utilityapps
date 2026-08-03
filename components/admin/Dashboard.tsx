@@ -8,6 +8,8 @@ import {
   BookText,
   ChevronRight,
   CircleDollarSign,
+  Eye,
+  EyeOff,
   Globe2,
   Inbox,
   LogOut,
@@ -17,6 +19,7 @@ import {
   Search,
   Share2,
   Smartphone,
+  Star,
   Store,
   ThumbsDown,
   ThumbsUp,
@@ -40,7 +43,7 @@ import type {
   SubscriberGrowthPoint,
   ZeroResultSearch,
 } from "@/lib/admin";
-import type { AppsAnalyticsSummary } from "@/lib/apps/analyticsAdmin";
+import type { AppReviewEntry, AppsAnalyticsSummary } from "@/lib/apps/analyticsAdmin";
 import { TOOLS_BY_ID } from "@/lib/tools";
 import { cn, formatDate, formatNumber } from "@/lib/utils";
 
@@ -1513,7 +1516,124 @@ function AppsTab({ apps }: { apps: AppsAnalyticsSummary }) {
           </ul>
         )}
       </Section>
+
+      <Section
+        title="Reviews inbox"
+        description="Most recent 100, all statuses — reviews auto-publish on submit; hide anything bad here"
+      >
+        <ReviewsInbox reviews={apps.reviews} />
+      </Section>
     </div>
+  );
+}
+
+function ReviewsInbox({ reviews: initial }: { reviews: AppReviewEntry[] }) {
+  const [reviews, setReviews] = useState(initial);
+  const [pendingId, setPendingId] = useState<number | null>(null);
+
+  async function toggle(id: number, next: "approved" | "rejected") {
+    setPendingId(id);
+    const prev = reviews;
+    setReviews((rs) => rs.map((r) => (r.id === id ? { ...r, status: next } : r)));
+    try {
+      const res = await fetch(`/api/admin/reviews/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: next }),
+      });
+      if (!res.ok) throw new Error("request failed");
+    } catch {
+      setReviews(prev); // roll back on failure
+    } finally {
+      setPendingId(null);
+    }
+  }
+
+  if (reviews.length === 0) {
+    return (
+      <p className="rounded-2xl border border-dashed border-surface-200 p-6 text-center text-sm text-surface-500 dark:border-surface-800 dark:text-surface-400">
+        No reviews yet.
+      </p>
+    );
+  }
+
+  return (
+    <ul className="space-y-3">
+      {reviews.map((r) => (
+        <li
+          key={r.id}
+          className="rounded-2xl border border-surface-200 bg-white p-4 dark:border-surface-800 dark:bg-surface-900"
+        >
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p className="text-sm font-semibold text-surface-900 dark:text-white">{r.appName}</p>
+              <span className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <Star
+                    key={i}
+                    className={cn(
+                      "h-3 w-3",
+                      i < r.rating ? "fill-amber-400 text-amber-400" : "fill-transparent text-surface-300 dark:text-surface-700"
+                    )}
+                  />
+                ))}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className={cn(
+                  "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+                  r.status === "approved"
+                    ? "bg-success-50 text-success-700 dark:bg-success-500/10 dark:text-success-300"
+                    : "bg-error-50 text-error-700 dark:bg-error-500/10 dark:text-error-300"
+                )}
+              >
+                {r.status}
+              </span>
+              <p className="text-xs text-surface-500 dark:text-surface-400">{formatDate(r.createdAt)}</p>
+            </div>
+          </div>
+          {r.title && (
+            <p className="mt-2 text-sm font-semibold text-surface-900 dark:text-white">{r.title}</p>
+          )}
+          <p className="mt-1 whitespace-pre-wrap text-sm text-surface-700 dark:text-surface-200">{r.body}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-surface-500 dark:text-surface-400">
+              {r.reviewerName}
+              {r.email && (
+                <>
+                  {" · "}
+                  <a href={`mailto:${r.email}`} className="text-primary-600 hover:underline dark:text-primary-400">
+                    {r.email}
+                  </a>
+                </>
+              )}
+            </p>
+            {r.status === "approved" ? (
+              <button
+                type="button"
+                onClick={() => toggle(r.id, "rejected")}
+                disabled={pendingId === r.id}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-surface-200 px-2.5 py-1 text-xs font-medium text-surface-600 transition hover:border-error-300 hover:bg-error-50 hover:text-error-700 disabled:opacity-50 dark:border-surface-700 dark:text-surface-300 dark:hover:border-error-500/60 dark:hover:bg-error-500/10 dark:hover:text-error-200"
+              >
+                <EyeOff className="h-3.5 w-3.5" />
+                Hide
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => toggle(r.id, "approved")}
+                disabled={pendingId === r.id}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-surface-200 px-2.5 py-1 text-xs font-medium text-surface-600 transition hover:border-success-300 hover:bg-success-50 hover:text-success-700 disabled:opacity-50 dark:border-surface-700 dark:text-surface-300 dark:hover:border-success-500/60 dark:hover:bg-success-500/10 dark:hover:text-success-200"
+              >
+                <Eye className="h-3.5 w-3.5" />
+                Restore
+              </button>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
   );
 }
 

@@ -7,10 +7,12 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { AffiliateCTA } from "@/components/apps/AffiliateCTA";
 import { AppFeedback } from "@/components/apps/AppFeedback";
 import { AppLogo } from "@/components/apps/AppLogo";
+import { AppReviews } from "@/components/apps/AppReviews";
 import { StartFreeFunnel } from "@/components/apps/StartFreeFunnel";
 import { TrackAppView } from "@/components/apps/TrackAppView";
 import { ToolFAQ, type FAQItem } from "@/components/tools/ToolFAQ";
 import { ALL_APPS, APP_CATEGORIES, getAppById, type AppListing } from "@/lib/apps";
+import { getCachedAppRating, getCachedAppReviews } from "@/lib/apps/appRating";
 import {
   formatStartingPrice,
   formatTierPrice,
@@ -141,10 +143,15 @@ export default async function AppListingPage({ params }: RouteParams) {
   const lastReviewedLabel = safeFormatDate(app.lastReviewed);
   const pricingVerifiedLabel = safeFormatDate(app.pricingVerifiedDate);
 
+  const [rating, reviews] = await Promise.all([
+    getCachedAppRating(app.id),
+    getCachedAppReviews(app.id),
+  ]);
+
   return (
     <>
       <ScriptJsonLd data={generateBreadcrumbSchema(breadcrumb)} />
-      <ScriptJsonLd data={generateAppSoftwareSchema(app)} />
+      <ScriptJsonLd data={generateAppSoftwareSchema(app, rating)} />
       <ScriptJsonLd data={generateAppReviewSchema(app)} />
       <TrackAppView appId={app.id} eventType="listing_view" />
 
@@ -468,14 +475,17 @@ export default async function AppListingPage({ params }: RouteParams) {
           </section>
         )}
 
+        {/* 12. User reviews */}
+        <AppReviews appId={app.id} appName={app.name} initialReviews={reviews} initialRating={rating} />
+
         <AdSlot position="bottom" />
 
-        {/* 12. Was this review helpful */}
+        {/* 13. Was this review helpful */}
         <section className="mt-10">
           <AppFeedback appId={app.id} appName={app.name} />
         </section>
 
-        {/* 13. FAQ */}
+        {/* 14. FAQ */}
         <div className="mt-10">
           <ToolFAQ items={faqs} title={`${app.name} FAQ`} />
         </div>
