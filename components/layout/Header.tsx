@@ -30,6 +30,7 @@ interface NavLink {
 
 const NAV_LINKS: NavLink[] = [
   { label: "Apps", href: "/apps", badge: "New" },
+  { label: "AI Tools", href: "/ai-tools", badge: "New" },
   { label: "API", href: "/api", badge: "Alpha" },
   { label: "Studio", href: "/studio" },
   { label: "Blog", href: "/blog" },

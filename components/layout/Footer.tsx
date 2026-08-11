@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { InstagramIcon, LinkedinIcon, TwitterIcon, YoutubeIcon } from "@/components/icons/SocialIcons";
 import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
+import { AI_TOOL_CATEGORIES } from "@/lib/ai-tools";
 import { APP_CATEGORIES } from "@/lib/apps";
 import { CATEGORIES } from "@/lib/categories";
 import { TOOLS_BY_ID } from "@/lib/tools";
@@ -93,7 +94,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-surface-200 bg-white text-surface-700 dark:border-surface-800 dark:bg-[#0a0a0a] dark:text-surface-300">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-6">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-7">
         <div className="sm:col-span-2 lg:col-span-1">
           <FooterLogo />
           <p className="mt-3 text-sm text-surface-600 dark:text-surface-400">
@@ -136,6 +137,15 @@ export function Footer() {
           {APP_CATEGORIES.map((cat) => (
             <FooterLink key={cat.id} href={`/apps?category=${cat.id}#apps-results`}>
               {cat.name}
+            </FooterLink>
+          ))}
+        </FooterColumn>
+
+        <FooterColumn title="AI Tools">
+          <FooterLink href="/ai-tools#ai-tools-results">Browse all AI tools</FooterLink>
+          {AI_TOOL_CATEGORIES.map((cat) => (
+            <FooterLink key={cat.id} href={`/ai-tools?category=${cat.id}#ai-tools-results`}>
+              {cat.name.replace("AI ", "")}
             </FooterLink>
           ))}
         </FooterColumn>

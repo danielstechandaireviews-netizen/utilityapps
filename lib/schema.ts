@@ -1,5 +1,6 @@
 import type { FAQItem } from "@/components/tools/ToolFAQ";
 
+import type { AiToolListing } from "./ai-tools/types";
 import type { AppListing } from "./apps/types";
 import type { BlogPostMeta } from "./blog";
 import type { Product } from "./products";
@@ -257,6 +258,20 @@ export function generateAppReviewSchema(app: AppListing): object {
     publisher: PUBLISHER,
     ...(app.lastReviewed ? { datePublished: app.lastReviewed } : {}),
     url: `${SITE_CONFIG.url}/apps/${app.id}`,
+  };
+}
+
+export function generateAiToolSchema(tool: AiToolListing): object {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: tool.name,
+    description: tool.description,
+    applicationCategory: "MultimediaApplication",
+    url: `${SITE_CONFIG.url}/ai-tools/${tool.id}`,
+    ...(tool.logoUrl.startsWith("http") ? { image: tool.logoUrl } : {}),
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: PUBLISHER,
   };
 }
 

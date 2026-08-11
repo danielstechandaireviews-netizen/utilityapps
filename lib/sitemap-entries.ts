@@ -1,5 +1,6 @@
 import "server-only";
 
+import { ALL_AI_TOOLS } from "./ai-tools";
 import { ALL_APPS } from "./apps";
 import { getVerifiedComparisonSlugs } from "./apps/comparisons";
 import { CATEGORIES } from "./categories";
@@ -29,6 +30,7 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: ChangeFre
   { path: "/tools", priority: 0.9, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
   { path: "/apps", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/ai-tools", priority: 0.9, changeFrequency: "weekly" },
   { path: "/youtube", priority: 0.7, changeFrequency: "weekly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "monthly" },
@@ -130,6 +132,16 @@ export async function getSitemapEntries(): Promise<SitemapEntry[]> {
   for (const app of ALL_APPS) {
     entries.push({
       url: `${SITE_CONFIG.url}/apps/${app.id}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
+
+  // Free AI Tools directory listing pages.
+  for (const tool of ALL_AI_TOOLS) {
+    entries.push({
+      url: `${SITE_CONFIG.url}/ai-tools/${tool.id}`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,

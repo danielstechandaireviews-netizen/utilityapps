@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 
+import { searchAiTools, type AiToolListing } from "@/lib/ai-tools";
 import { searchApps, type AppListing } from "@/lib/apps";
 import {
   EMPTY_SUGGESTION,
@@ -52,6 +53,7 @@ interface TrendingItem {
 type FlatItem =
   | { kind: "tool"; href: string; key: string; label: string }
   | { kind: "app"; href: string; key: string; label: string }
+  | { kind: "ai-tool"; href: string; key: string; label: string }
   | { kind: "article"; href: string; key: string; label: string }
   | { kind: "product"; href: string; key: string; label: string };
 
@@ -82,6 +84,11 @@ export function SearchModal() {
   const appResults: AppListing[] = useMemo(() => {
     if (!query.trim()) return [];
     return searchApps(query.trim()).slice(0, 5);
+  }, [query]);
+
+  const aiToolResults: AiToolListing[] = useMemo(() => {
+    if (!query.trim()) return [];
+    return searchAiTools(query.trim()).slice(0, 5);
   }, [query]);
 
   // ⌘K + custom event triggers
@@ -230,6 +237,9 @@ export function SearchModal() {
     for (const app of appResults) {
       out.push({ kind: "app", key: `app-${app.id}`, href: `/apps/${app.id}`, label: app.name });
     }
+    for (const tool of aiToolResults) {
+      out.push({ kind: "ai-tool", key: `ai-tool-${tool.id}`, href: `/ai-tools/${tool.id}`, label: tool.name });
+    }
     for (const a of articleResults) {
       out.push({ kind: "article", key: `article-${a.slug}`, href: a.url, label: a.title });
     }
@@ -237,7 +247,7 @@ export function SearchModal() {
       out.push({ kind: "product", key: `product-${p.id}`, href: p.href, label: p.name });
     }
     return out;
-  }, [bestMatchTool, toolResults, appResults, articleResults, productResults]);
+  }, [bestMatchTool, toolResults, appResults, aiToolResults, articleResults, productResults]);
 
   useEffect(() => {
     // Reset cursor when the result list changes shape.
@@ -480,6 +490,32 @@ export function SearchModal() {
                             selected={idx === selectedIndex}
                             onMouseEnter={() => setSelectedIndex(idx)}
                             onClick={() => submit({ kind: "app", key, href, label: app.name })}
+                          />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Section>
+              )}
+
+              {aiToolResults.length > 0 && (
+                <Section title="AI Tools">
+                  <ul className="space-y-1">
+                    {aiToolResults.map((tool) => {
+                      const key = `ai-tool-${tool.id}`;
+                      const idx = indexByKey.get(key) ?? -1;
+                      const href = `/ai-tools/${tool.id}`;
+                      return (
+                        <li key={key}>
+                          <ResultRow
+                            href={href}
+                            title={tool.name}
+                            subtitle={tool.tagline}
+                            tag="Free AI Tool"
+                            icon={<Sparkles className="h-4 w-4" />}
+                            selected={idx === selectedIndex}
+                            onMouseEnter={() => setSelectedIndex(idx)}
+                            onClick={() => submit({ kind: "ai-tool", key, href, label: tool.name })}
                           />
                         </li>
                       );
