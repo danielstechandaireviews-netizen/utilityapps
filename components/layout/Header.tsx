@@ -28,6 +28,12 @@ interface NavLink {
   badge?: string;
 }
 
+// Payment gateway isn't live yet — hiding the Support CTA (both here and in
+// MobileMenu below) keeps the nav from feeling overpopulated in the
+// meantime. /support itself stays reachable via direct link/footer; flip
+// this back to true once payments are ready.
+const SUPPORT_ENABLED = false;
+
 const NAV_LINKS: NavLink[] = [
   { label: "Apps", href: "/apps", badge: "New" },
   { label: "AI Tools", href: "/ai-tools", badge: "New" },
@@ -374,16 +380,18 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           </ul>
         </nav>
 
-        <div className="border-t border-surface-200 px-4 py-4 dark:border-surface-800">
-          <a
-            href="/support"
-            onClick={onClose}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-primary-600 hover:to-accent-600"
-          >
-            <Heart className="h-4 w-4" />
-            Support
-          </a>
-        </div>
+        {SUPPORT_ENABLED && (
+          <div className="border-t border-surface-200 px-4 py-4 dark:border-surface-800">
+            <a
+              href="/support"
+              onClick={onClose}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-primary-600 hover:to-accent-600"
+            >
+              <Heart className="h-4 w-4" />
+              Support
+            </a>
+          </div>
+        )}
       </aside>
     </div>
   );
@@ -480,13 +488,15 @@ export function Header() {
           </button>
           <PageTranslate />
           <ThemeToggle />
-          <a
-            href="/support"
-            className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-primary-600 hover:to-accent-600 md:inline-flex"
-          >
-            <Heart className="h-4 w-4" />
-            Support
-          </a>
+          {SUPPORT_ENABLED && (
+            <a
+              href="/support"
+              className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-primary-600 hover:to-accent-600 md:inline-flex"
+            >
+              <Heart className="h-4 w-4" />
+              Support
+            </a>
+          )}
           <button
             type="button"
             aria-label="Open menu"
