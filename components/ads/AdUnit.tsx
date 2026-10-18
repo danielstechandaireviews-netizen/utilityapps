@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { ViralMoniPointAd } from "@/components/ads/ViralMoniPointAd";
 import { cn } from "@/lib/utils";
 
 declare global {
@@ -32,9 +33,9 @@ const FORMAT_MIN_HEIGHT: Record<AdFormat, number> = {
  * A single AdSense ad slot.
  *
  * Behavior:
- *   - Outside production OR with no `NEXT_PUBLIC_ADSENSE_ID`, renders a
- *     dashed gray placeholder labeled with the slot ID. Lets you see ad
- *     positioning during development without loading any third-party JS.
+ *   - Outside production OR with no `NEXT_PUBLIC_ADSENSE_ID`, renders the
+ *     ViralMoniPoint house ad sized to the format, so slots are never empty
+ *     and no third-party JS loads.
  *   - In production, renders the standard <ins class="adsbygoogle"> tag and
  *     calls `adsbygoogle.push({})` only when the unit enters the viewport
  *     (200px rootMargin). This prevents off-screen ads from initializing,
@@ -78,18 +79,11 @@ export function AdUnit({ slot, format = "horizontal", layoutKey, className }: Pr
   if (!enabled) {
     return (
       <div
-        className={cn(
-          "ad-slot ad-placeholder flex w-full items-center justify-center rounded-2xl border border-dashed border-surface-200 bg-surface-50 text-[11px] uppercase tracking-wider text-surface-400 dark:border-surface-800 dark:bg-surface-900/40 dark:text-surface-600",
-          className
-        )}
-        style={{ minHeight: FORMAT_MIN_HEIGHT[format] }}
+        className={cn("ad-slot ad-house w-full", className)}
         data-ad-slot={slot}
         data-ad-format={format}
-        aria-label="Advertisement placeholder"
       >
-        <span>
-          Ad slot · <code className="font-mono not-italic">{slot}</code> · {format}
-        </span>
+        <ViralMoniPointAd format={format} />
       </div>
     );
   }
