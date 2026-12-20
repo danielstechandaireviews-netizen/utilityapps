@@ -8,6 +8,7 @@ import { getPostMetas } from "./blog";
 import { TOOL_VS_COMPETITOR, getCompetitorsWithTools } from "./competitorComparisons";
 import { TOOLS } from "./tools";
 import { SITE_CONFIG } from "./utils";
+import { FEATURES } from "@/lib/features";
 
 export type ChangeFrequency =
   | "always"
@@ -39,7 +40,9 @@ const STATIC_PAGES: { path: string; priority: number; changeFrequency: ChangeFre
   { path: "/affiliate-disclosure", priority: 0.4, changeFrequency: "monthly" },
   { path: "/press", priority: 0.5, changeFrequency: "monthly" },
   { path: "/changelog", priority: 0.6, changeFrequency: "weekly" },
-  { path: "/support", priority: 0.7, changeFrequency: "monthly" },
+  ...(FEATURES.payments
+    ? [{ path: "/support", priority: 0.7, changeFrequency: "monthly" as const }]
+    : []),
   { path: "/studio", priority: 0.8, changeFrequency: "monthly" },
 ];
 

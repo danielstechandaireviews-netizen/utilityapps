@@ -29,6 +29,7 @@ import {
 } from "@/lib/schema";
 import { TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 interface RouteParams {
   params: Promise<{ slug: string }>;
@@ -143,10 +144,10 @@ export default async function AppListingPage({ params }: RouteParams) {
   const lastReviewedLabel = safeFormatDate(app.lastReviewed);
   const pricingVerifiedLabel = safeFormatDate(app.pricingVerifiedDate);
 
-  const [rating, reviews] = await Promise.all([
-    getCachedAppRating(app.id),
-    getCachedAppReviews(app.id),
-  ]);
+  // Reviews live in Supabase, which is switched off with FEATURES.accounts.
+  const [rating, reviews] = FEATURES.accounts
+    ? await Promise.all([getCachedAppRating(app.id), getCachedAppReviews(app.id)])
+    : [null, []];
 
   return (
     <>
@@ -476,7 +477,9 @@ export default async function AppListingPage({ params }: RouteParams) {
         )}
 
         {/* 12. User reviews */}
-        <AppReviews appId={app.id} appName={app.name} initialReviews={reviews} initialRating={rating} />
+        {FEATURES.accounts && (
+          <AppReviews appId={app.id} appName={app.name} initialReviews={reviews} initialRating={rating} />
+        )}
 
         <AdSlot position="bottom" />
 

@@ -1,0 +1,51 @@
+{
+  "_comment": "Features switched off (Dec 2026) to cut server usage and paid third-party calls. Single source of truth: read by next.config.js (page redirects), proxy.ts (API 410s) and lib/features.ts (tool listings, UI). To restore a feature, remove its entries here AND its matcher entries in proxy.ts, then flip its flag in lib/features.ts.",
+  "pages": [
+    { "feature": "payments", "source": "/support", "destination": "/" },
+    { "feature": "payments", "source": "/checkout/:path*", "destination": "/apps" },
+
+    { "feature": "serverConversion", "source": "/tools/word-to-pdf", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/pdf-to-word", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/excel-to-pdf", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/pdf-to-excel", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/ppt-to-pdf", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/pdf-to-ppt", "destination": "/tools" },
+    { "feature": "serverConversion", "source": "/tools/html-to-image", "destination": "/tools" },
+
+    { "feature": "accounts", "source": "/tools/business-card", "destination": "/tools/qr-code-generator" },
+    { "feature": "accounts", "source": "/tools/business-card/:path*", "destination": "/tools/qr-code-generator" },
+    { "feature": "accounts", "source": "/bc/:path*", "destination": "/" },
+    { "feature": "accounts", "source": "/auth/callback", "destination": "/" },
+    { "feature": "accounts", "source": "/tools/instant-poll", "destination": "/tools" },
+    { "feature": "accounts", "source": "/tools/instant-poll/:path*", "destination": "/tools" },
+    { "feature": "accounts", "source": "/tools/share", "destination": "/tools" },
+    { "feature": "accounts", "source": "/s/:path*", "destination": "/tools" }
+  ],
+  "apiPrefixes": [
+    { "feature": "payments", "prefix": "/api/checkout" },
+    { "feature": "payments", "prefix": "/api/webhooks/" },
+
+    { "feature": "serverConversion", "prefix": "/api/convert" },
+    { "feature": "serverConversion", "prefix": "/api/tools/html-to-image" },
+
+    { "feature": "aiSearch", "prefix": "/api/search/suggest" },
+
+    { "feature": "accounts", "prefix": "/api/business-card/" },
+    { "feature": "accounts", "prefix": "/api/poll/" },
+    { "feature": "accounts", "prefix": "/api/share/" },
+    { "feature": "accounts", "prefix": "/api/apps/reviews" },
+    { "feature": "accounts", "prefix": "/api/email-signature/upload" }
+  ],
+  "toolIds": [
+    "word-to-pdf",
+    "pdf-to-word",
+    "excel-to-pdf",
+    "pdf-to-excel",
+    "ppt-to-pdf",
+    "pdf-to-ppt",
+    "html-to-image",
+    "business-card",
+    "instant-poll",
+    "share"
+  ]
+}

@@ -1,5 +1,7 @@
 // @ts-check
 
+const deprecations = require("./lib/deprecations.json");
+
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -97,6 +99,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Deprecated features (see lib/deprecations.json). Temporary (307) so
+      // they can be restored without browsers caching the redirect forever.
+      // Handled by Vercel routing, so these URLs cost no function invocations.
+      ...deprecations.pages.map((p) => ({
+        source: p.source,
+        destination: p.destination,
+        permanent: false,
+      })),
       // /donate was renamed to /support when the founding-supporter program
       // launched. Permanent so any blog post / external link auto-forwards
       // with SEO equity intact.

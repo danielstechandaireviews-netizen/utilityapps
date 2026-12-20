@@ -12,6 +12,7 @@ import type {
   StudioContactPref,
   StudioTimeline,
 } from "./supabase";
+import { DEPRECATED_TOOL_IDS } from "@/lib/features";
 
 // ── Config ─────────────────────────────────────────────────────────────────
 
@@ -220,7 +221,7 @@ export interface PortfolioItem {
   href: string;
 }
 
-export const PORTFOLIO: PortfolioItem[] = [
+const ALL_PORTFOLIO: PortfolioItem[] = [
   {
     toolId: "mortgage-calculator",
     title: "Mortgage Calculator with PMI & Tax",
@@ -270,6 +271,11 @@ export const PORTFOLIO: PortfolioItem[] = [
     href: "/tools/citation-generator",
   },
 ];
+
+// Retired tools (e.g. the ConvertAPI converters) drop out of the portfolio.
+export const PORTFOLIO: PortfolioItem[] = ALL_PORTFOLIO.filter(
+  (p) => !DEPRECATED_TOOL_IDS.has(p.toolId)
+);
 
 // ── FAQ ────────────────────────────────────────────────────────────────────
 // IMPORTANT: pricing is discussed only on the discovery call. The "How is

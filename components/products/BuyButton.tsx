@@ -7,6 +7,7 @@ import { CheckoutModal } from "@/components/products/CheckoutModal";
 import { trackAffiliateClick } from "@/lib/affiliate";
 import { isComingSoon, isOwnedProduct, platformLabel, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 interface Props {
   product: Product;
@@ -31,7 +32,8 @@ export function BuyButton({ product, variant = "compact", className, children }:
 
   // --- Owned product: on-site Korapay checkout -----------------------------
   if (isOwnedProduct(product)) {
-    if (isComingSoon(product)) {
+    // On-site checkout is switched off (FEATURES.payments).
+    if (isComingSoon(product) || !FEATURES.payments) {
       return (
         <button
           type="button"

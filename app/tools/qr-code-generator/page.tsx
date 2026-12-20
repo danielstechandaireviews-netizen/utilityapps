@@ -23,6 +23,7 @@ import { TrackToolVisit } from "@/components/tools/TrackToolVisit";
 import { getCategoryByName } from "@/lib/categories";
 import { TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 /**
  * /tools/qr-code-generator landing page.
@@ -164,8 +165,12 @@ const USE_CASES: UseCase[] = [
     body: "Scanners save your name, phone, email and website straight into their contacts.",
     icon: Contact,
     hrefHash: "#vcard",
-    crossLinkHref: "/tools/business-card",
-    crossLinkLabel: "or use the full Digital Business Card tool →",
+    ...(FEATURES.accounts
+      ? {
+          crossLinkHref: "/tools/business-card",
+          crossLinkLabel: "or use the full Digital Business Card tool →",
+        }
+      : {}),
   },
   {
     title: "Restaurant menu",

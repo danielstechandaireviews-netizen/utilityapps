@@ -121,7 +121,7 @@ const GROUPS: ToolGroup[] = [
     id: "advanced",
     title: "Advanced",
     description:
-      "AI-powered tools and developer-grade utilities — background removal, face anonymisation, and webpage capture.",
+      "AI-powered tools — background removal and face anonymisation, right in your browser.",
     toolIds: ["remove-background", "blur-face", "html-to-image"],
   },
 ];

@@ -7,6 +7,7 @@ import { APP_CATEGORIES } from "@/lib/apps";
 import { CATEGORIES } from "@/lib/categories";
 import { TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 // Curated (not auto-ranked) — these are the five tools we most want new
 // visitors to notice from any page. Order matters: it's the reading order
@@ -35,7 +36,7 @@ const COMPANY = [
   { label: "About", href: "/about" },
   { label: "Press kit", href: "/press" },
   { label: "Studio — custom development", href: "/studio" },
-  { label: "Support UtilityApps", href: "/support" },
+  ...(FEATURES.payments ? [{ label: "Support UtilityApps", href: "/support" }] : []),
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },

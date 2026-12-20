@@ -5,11 +5,11 @@ import { ChevronRight, Share2, ShieldCheck, Zap } from "lucide-react";
 import { ShareTool } from "@/components/share-tool/ShareTool";
 import { TrackToolVisit } from "@/components/tools/TrackToolVisit";
 import { getCategoryByName } from "@/lib/categories";
-import { TOOLS_BY_ID } from "@/lib/tools";
+import { ALL_TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
 
 const TOOL_ID = "share";
-const tool = TOOLS_BY_ID[TOOL_ID];
+const tool = ALL_TOOLS_BY_ID[TOOL_ID];
 
 const TITLE = "Free File, Text & Link Sharing — No Signup";
 const DESCRIPTION =

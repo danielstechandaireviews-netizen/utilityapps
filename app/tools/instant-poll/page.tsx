@@ -20,7 +20,7 @@ import { TwitterIcon } from "@/components/icons/SocialIcons";
 import { PollCreator } from "@/components/business-tools/PollCreator";
 import { TrackToolVisit } from "@/components/tools/TrackToolVisit";
 import { getCategoryByName } from "@/lib/categories";
-import { TOOLS_BY_ID } from "@/lib/tools";
+import { ALL_TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
 
 /**
@@ -33,7 +33,7 @@ import { SITE_CONFIG } from "@/lib/utils";
  */
 
 const TOOL_ID = "instant-poll";
-const tool = TOOLS_BY_ID[TOOL_ID];
+const tool = ALL_TOOLS_BY_ID[TOOL_ID];
 
 const TITLE = "Instant Poll Maker — Share a Link in Seconds";
 const DESCRIPTION =
@@ -587,7 +587,7 @@ export default function InstantPollPage() {
         </header>
         <div className="grid gap-3 sm:grid-cols-3">
           {RELATED_TOOL_IDS.map((id) => {
-            const t = TOOLS_BY_ID[id];
+            const t = ALL_TOOLS_BY_ID[id];
             if (!t) return null;
             const cat = getCategoryByName(t.category);
             return (

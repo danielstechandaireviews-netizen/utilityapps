@@ -41,6 +41,7 @@ import {
   generateSignaturePlainText,
 } from "@/lib/generateSignatureHtml";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 /**
  * /tools/email-signature-generator client component.
@@ -645,15 +646,17 @@ function ImagePicker({
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-surface-200 px-3 py-1.5 text-xs font-semibold text-surface-700 transition hover:border-surface-300 disabled:opacity-60 dark:border-surface-800 dark:text-surface-200"
-          >
-            {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
-            {value ? "Replace" : "Upload"}
-          </button>
+          {FEATURES.accounts && (
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              disabled={busy}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-surface-200 px-3 py-1.5 text-xs font-semibold text-surface-700 transition hover:border-surface-300 disabled:opacity-60 dark:border-surface-800 dark:text-surface-200"
+            >
+              {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
+              {value ? "Replace" : "Upload"}
+            </button>
+          )}
           {value && (
             <button
               type="button"
@@ -677,7 +680,7 @@ function ImagePicker({
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="…or paste an image URL"
+          placeholder={FEATURES.accounts ? "…or paste an image URL" : "Paste an image URL"}
           className="flex-1 bg-transparent text-xs text-surface-800 placeholder:text-surface-400 focus:outline-none dark:text-surface-100"
         />
       </div>

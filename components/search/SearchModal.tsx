@@ -30,6 +30,7 @@ import {
 } from "@/lib/search";
 import { TOOLS, type Tool } from "@/lib/tools";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 const FUSE_OPTIONS = {
   includeScore: true,
@@ -168,7 +169,8 @@ export function SearchModal() {
     aiAbortRef.current?.abort();
 
     const trimmed = query.trim();
-    if (trimmed.length < MIN_QUERY_FOR_AI) {
+    // AI suggestions are switched off: local fuzzy results only.
+    if (!FEATURES.aiSearch || trimmed.length < MIN_QUERY_FOR_AI) {
       // Reset on short query — fires only when query changes, not in a loop.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSuggestion(EMPTY_SUGGESTION);

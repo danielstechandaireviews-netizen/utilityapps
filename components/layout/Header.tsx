@@ -19,6 +19,7 @@ import { PageTranslate } from "@/components/page-translate/PageTranslate";
 import { CATEGORIES } from "@/lib/categories";
 import { TOOLS, toolCountPhrase, type Tool } from "@/lib/tools";
 import { cn } from "@/lib/utils";
+import { FEATURES } from "@/lib/features";
 
 interface NavLink {
   label: string;
@@ -31,7 +32,7 @@ interface NavLink {
 // MobileMenu below) keeps the nav from feeling overpopulated in the
 // meantime. /support itself stays reachable via direct link/footer; flip
 // this back to true once payments are ready.
-const SUPPORT_ENABLED = false;
+const SUPPORT_ENABLED = FEATURES.payments;
 
 const NAV_LINKS: NavLink[] = [
   { label: "Apps", href: "/apps", badge: "New" },

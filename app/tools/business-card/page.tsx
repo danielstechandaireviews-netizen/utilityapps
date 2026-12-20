@@ -15,11 +15,11 @@ import { GoogleSignInButton } from "@/components/business-card/GoogleSignInButto
 import { TrackToolVisit } from "@/components/tools/TrackToolVisit";
 import { ToolFAQ, type FAQItem } from "@/components/tools/ToolFAQ";
 import { getCategoryByName } from "@/lib/categories";
-import { TOOLS_BY_ID } from "@/lib/tools";
+import { ALL_TOOLS_BY_ID } from "@/lib/tools";
 import { SITE_CONFIG } from "@/lib/utils";
 
 const TOOL_ID = "business-card";
-const tool = TOOLS_BY_ID[TOOL_ID];
+const tool = ALL_TOOLS_BY_ID[TOOL_ID];
 
 // ── How it works — single source of truth for both the visible steps and
 //    the HowTo JSON-LD, so structured data can't drift from the page. ──

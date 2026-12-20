@@ -1,3 +1,5 @@
+import { DEPRECATED_TOOL_IDS } from "@/lib/features";
+
 export interface Tool {
   id: string;
   name: string;
@@ -21,7 +23,11 @@ export interface Tool {
   relatedTools: string[];
 }
 
-export const TOOLS: Tool[] = [
+/**
+ * Every tool ever registered, including deprecated ones. Only the deprecated
+ * tools' own (redirected) pages should read this; everything else uses TOOLS.
+ */
+export const ALL_TOOLS: Tool[] = [
   {
     id: "loan-calculator",
     name: "Loan Calculator",
@@ -2747,6 +2753,19 @@ export const TOOLS: Tool[] = [
     relatedTools: ["paraphrasing-tool", "citation-generator"],
   },
 ];
+
+/** Live catalog: deprecated tools (lib/deprecations.json) are left out, and
+ *  so are related-tool links pointing at them. */
+export const TOOLS: Tool[] = ALL_TOOLS.filter((t) => !DEPRECATED_TOOL_IDS.has(t.id)).map((t) =>
+  t.relatedTools.some((id) => DEPRECATED_TOOL_IDS.has(id))
+    ? { ...t, relatedTools: t.relatedTools.filter((id) => !DEPRECATED_TOOL_IDS.has(id)) }
+    : t
+);
+
+/** Lookup including deprecated tools — for their own redirected pages only. */
+export const ALL_TOOLS_BY_ID: Record<string, Tool> = Object.fromEntries(
+  ALL_TOOLS.map((t) => [t.id, t])
+);
 
 export const TOOLS_BY_ID: Record<string, Tool> = TOOLS.reduce(
   (acc, tool) => {
