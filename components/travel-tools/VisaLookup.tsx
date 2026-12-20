@@ -81,7 +81,7 @@ export function VisaLookup() {
           </select>
         </label>
         <label className="block">
-          <span className="block text-sm font-semibold text-surface-700 dark:text-surface-200">I'm travelling to</span>
+          <span className="block text-sm font-semibold text-surface-700 dark:text-surface-200">I&apos;m travelling to</span>
           <select
             value={destination}
             onChange={(e) => setDestination(e.target.value)}
@@ -149,7 +149,7 @@ export function VisaLookup() {
         </div>
       ) : (
         <p className="rounded-xl border border-dashed border-surface-200 bg-white px-4 py-6 text-center text-sm text-surface-500 dark:border-surface-800 dark:bg-surface-900">
-          That combination isn't in our database yet. Check the destination's official immigration
+          That combination isn&apos;t in our database yet. Check the destination&apos;s official immigration
           site for current rules.
         </p>
       )}
@@ -160,7 +160,7 @@ export function VisaLookup() {
           <span>
             <strong>This is guidance, not a guarantee.</strong> Visa rules change frequently and
             depend on stay length, purpose and your specific passport. Always confirm with the
-            destination's official immigration website before booking — use the &ldquo;Verify&rdquo; button above.
+            destination&apos;s official immigration website before booking — use the &ldquo;Verify&rdquo; button above.
           </span>
         </p>
       </div>

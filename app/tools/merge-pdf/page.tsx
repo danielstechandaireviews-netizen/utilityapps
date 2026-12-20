@@ -64,7 +64,7 @@ function SeoContent() {
       <h2>Why merge PDFs in your browser</h2>
       <p>
         Most online PDF tools upload your file to a server, do the work there, and let you download
-        the result. That's fine for a holiday photo — less fine for a contract, a payslip, or a tax
+        the result. That&apos;s fine for a holiday photo — less fine for a contract, a payslip, or a tax
         return. This tool does the merge with <strong>pdf-lib running entirely in your browser</strong>:
         the PDFs are read into memory, joined, and offered back as a download without ever leaving
         your device.

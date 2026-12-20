@@ -105,7 +105,6 @@ export function NapCalculator() {
   const [goal, setGoal] = useState<Goal>("auto");
   const [startTime, setStartTime] = useState("13:00");
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     setStartTime(nowHHMM());
   }, []);
@@ -151,7 +150,7 @@ export function NapCalculator() {
             className="mt-1.5 block w-full rounded-xl border border-surface-200 bg-white px-3.5 py-2.5 text-base text-surface-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-500/30 dark:border-surface-700 dark:bg-surface-900 dark:text-white"
           />
           <p className="mt-1.5 text-xs text-surface-500 dark:text-surface-400">
-            When you'll lie down. Defaults to right now.
+            When you&apos;ll lie down. Defaults to right now.
           </p>
         </label>
       </div>
@@ -214,7 +213,7 @@ export function NapCalculator() {
             <div className="flex items-start gap-1.5">
               <Coffee className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-500" />
               <span>
-                "Coffee nap" tip: drink a coffee right before lying down — the caffeine kicks in just as you wake.
+                &quot;Coffee nap&quot; tip: drink a coffee right before lying down — the caffeine kicks in just as you wake.
               </span>
             </div>
           </div>
@@ -236,7 +235,7 @@ export function NapCalculator() {
       <p className="inline-flex items-start gap-2 rounded-xl bg-surface-50 px-3.5 py-2.5 text-xs text-surface-600 dark:bg-surface-800/60 dark:text-surface-300">
         <Zap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-500" />
         <span>
-          Avoid 45–80 minute naps if you can. You'll usually wake mid-deep-sleep with the heaviest
+          Avoid 45–80 minute naps if you can. You&apos;ll usually wake mid-deep-sleep with the heaviest
           grogginess. Go shorter (≤30) or longer (90+) to ride the cycles.
         </span>
       </p>

@@ -154,7 +154,7 @@ function ResultCard({ result }: { result: AudioRunResult }) {
       </p>
       {url && (
         <>
-          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          { }
           <audio src={url} controls className="mt-3 w-full" />
           <a
             href={url}

@@ -97,7 +97,6 @@ export function CaffeineCutoffCalculator() {
   const [sensitivity, setSensitivity] = useState<Sensitivity>("normal");
   const [drinkTime, setDrinkTime] = useState("15:00");
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     // default drink time to now for honesty
     const d = nowDate();
@@ -223,7 +222,7 @@ export function CaffeineCutoffCalculator() {
           </>
         ) : (
           <p className="mt-2 text-sm text-surface-600 dark:text-surface-300">
-            At {doseMg} mg, you're already at or under the {SLEEP_THRESHOLD_MG} mg threshold — drink whenever you like.
+            At {doseMg} mg, you&apos;re already at or under the {SLEEP_THRESHOLD_MG} mg threshold — drink whenever you like.
           </p>
         )}
       </div>

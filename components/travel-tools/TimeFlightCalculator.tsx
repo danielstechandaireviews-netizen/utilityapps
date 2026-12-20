@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Clock, Globe, PlaneTakeoff, Plus, X } from "lucide-react";
 
 import { PlacePicker } from "@/components/travel-tools/PlacePicker";
-import { PLACES, PLACES_BY_IATA, type TravelPlace } from "@/lib/travelData";
+import { PLACES_BY_IATA, type TravelPlace } from "@/lib/travelData";
 import { cn } from "@/lib/utils";
 
 type Tab = "converter" | "world" | "flight";
@@ -228,7 +228,6 @@ function WorldClockPanel() {
   const [pickerValue, setPickerValue] = useState<TravelPlace | null>(null);
   const [now, setNow] = useState(() => new Date());
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(WORLD_KEY);
@@ -442,7 +441,7 @@ function FlightArrivalPanel() {
       </div>
 
       <p className="text-xs text-surface-500 dark:text-surface-400">
-        Time zones use your browser's built-in IANA database (handles daylight saving automatically).
+        Time zones use your browser&apos;s built-in IANA database (handles daylight saving automatically).
       </p>
     </div>
   );

@@ -81,7 +81,7 @@ function SeoContent() {
       <h2>The right image size for every platform</h2>
       <p>
         Most upload failures and washed-out thumbnails come down to one thing:
-        a mismatch between your image's dimensions and the platform's expected
+        a mismatch between your image&apos;s dimensions and the platform&apos;s expected
         size. This tool lets you resize to exact pixel targets — or to a
         percentage of the original — in one click. Below is a quick reference
         for the sizes that come up most often.
@@ -113,7 +113,7 @@ function SeoContent() {
       <p>
         Print sizes depend on the target DPI. For 300 DPI (high-quality print)
         a standard 4 × 6 inch photo is 1200 × 1800 px, a US Letter page is
-        2550 × 3300 px, and a 5 × 7 print is 1500 × 2100 px. If you're not
+        2550 × 3300 px, and a 5 × 7 print is 1500 × 2100 px. If you&apos;re not
         sure, aim for the largest size your source image supports — you can
         always shrink later, but upscaling beyond the original adds blur and
         artefacts.
@@ -124,7 +124,7 @@ function SeoContent() {
         Behind the scenes the tool draws your image onto an HTML canvas at
         the new dimensions using bicubic-style interpolation, then re-encodes
         it as JPG, PNG or WebP. Bilinear and bicubic resampling produce the
-        smooth, modern look you expect — without the blocky pixelation you'd
+        smooth, modern look you expect — without the blocky pixelation you&apos;d
         get from nearest-neighbour scaling. Because everything happens in
         the browser, your files are never uploaded; the tool works just as
         well offline once the page has loaded.
@@ -133,7 +133,7 @@ function SeoContent() {
       <h2>Locking the aspect ratio</h2>
       <p>
         By default the width and height inputs are linked: change one and
-        the other updates automatically to preserve the original image's
+        the other updates automatically to preserve the original image&apos;s
         proportions. Click the chain icon between the two inputs to break
         the link if you need to stretch or squash the image — useful when
         forcing a specific banner shape, or filling a UI slot with a fixed
@@ -145,7 +145,7 @@ function SeoContent() {
         When you have a folder of product photos or screenshots that all
         need to hit the same target size, switch to Bulk mode. Drop up to
         20 files, pick your dimensions (or a percentage scale), and the tool
-        will process them one after another. At the end you'll get a single
+        will process them one after another. At the end you&apos;ll get a single
         ZIP archive containing every resized image, named so the new
         dimensions are visible at a glance.
       </p>

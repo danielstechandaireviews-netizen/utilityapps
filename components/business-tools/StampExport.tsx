@@ -5,7 +5,6 @@ import {
   AlertTriangle,
   Check,
   Clipboard,
-  Download,
   FileCode,
   Image as ImageIcon,
   Info,

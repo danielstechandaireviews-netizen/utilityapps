@@ -81,19 +81,19 @@ function SeoContent() {
       <p>
         Traditional resizing (the kind your operating system, image editor or
         web browser does for free) interpolates between existing pixels using
-        algorithms like bilinear or bicubic. They're fast, but they can't
-        invent detail that isn't already there — so a 400 × 300 photo
+        algorithms like bilinear or bicubic. They&apos;re fast, but they can&apos;t
+        invent detail that isn&apos;t already there — so a 400 × 300 photo
         stretched to 1600 × 1200 ends up soft, smeared, and obviously
         upscaled. AI upscaling solves that by training a neural network on
         millions of pairs of low- and high-resolution images. The model
-        learns what plausible "high-resolution" detail looks like and
+        learns what plausible &quot;high-resolution&quot; detail looks like and
         regenerates it during the enlargement.
       </p>
 
       <h2>Why this tool runs in your browser</h2>
       <p>
         Most AI upscalers send your image to a server, run inference there,
-        and send the result back. That's expensive (someone has to pay for
+        and send the result back. That&apos;s expensive (someone has to pay for
         the GPU) and it means your photo lives on a third-party machine,
         even if briefly. This tool uses{" "}
         <strong>UpscalerJS on top of TensorFlow.js</strong> to run the same
@@ -105,7 +105,7 @@ function SeoContent() {
       <h2>2× vs 4× — which should you pick?</h2>
       <p>
         2× is the default. It quadruples the pixel count and is enough for
-        almost every "share larger on social media" or "print bigger"
+        almost every &quot;share larger on social media&quot; or &quot;print bigger&quot;
         scenario. It also runs in roughly half the time of 4× and uses much
         less memory.
       </p>
@@ -126,15 +126,15 @@ function SeoContent() {
         <li><strong>Old web images and screenshots</strong> — sharp text might still be soft (use a vector source if you have one).</li>
       </ul>
 
-      <h2>What it can't do</h2>
+      <h2>What it can&apos;t do</h2>
       <p>
         AI upscaling is regeneration, not magic restoration. If your source
         is already heavily compressed, the model will sometimes lock onto
         the JPEG artefacts and amplify them. Faces from very small thumbnails
         can come back looking subtly different from the real person — the
         model is filling in plausible detail, not recovering the truth.
-        Treat the output as "a believable larger version" rather than "the
-        original at higher resolution".
+        Treat the output as &quot;a believable larger version&quot; rather than &quot;the
+        original at higher resolution&quot;.
       </p>
     </article>
   );

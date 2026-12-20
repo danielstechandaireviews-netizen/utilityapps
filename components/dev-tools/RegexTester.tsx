@@ -162,13 +162,13 @@ export function RegexTester() {
             {result.matches.slice(0, 100).map((m, i) => (
               <li key={i} className="rounded-lg border border-surface-200 bg-surface-50 p-3 text-xs dark:border-surface-700 dark:bg-surface-800">
                 <p className="font-mono text-surface-900 dark:text-white">
-                  <span className="text-surface-500">[{m.start}–{m.end}]</span> "{m.match}"
+                  <span className="text-surface-500">[{m.start}–{m.end}]</span> &quot;{m.match}&quot;
                 </p>
                 {m.groups.length > 0 && (
                   <ul className="mt-1 space-y-0.5 pl-4 text-surface-600 dark:text-surface-300">
                     {m.groups.map((g) => (
                       <li key={g.index} className="font-mono">
-                        {g.name ? `<${g.name}>` : `$${g.index}`} = "{g.value}"
+                        {g.name ? `<${g.name}>` : `$${g.index}`} = &quot;{g.value}&quot;
                       </li>
                     ))}
                   </ul>

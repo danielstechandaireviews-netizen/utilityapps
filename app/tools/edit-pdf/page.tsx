@@ -72,7 +72,7 @@ function SeoContent() {
       <h2>Why &ldquo;edit existing text&rdquo; is rare</h2>
       <p>
         Most users searching for a PDF editor want to change words already on the page. The truth
-        is that <strong>PDF text isn't editable the way a Word document is</strong> — characters
+        is that <strong>PDF text isn&apos;t editable the way a Word document is</strong> — characters
         are positioned individually with embedded fonts, kerning, and ligatures, so changing a
         word usually breaks the layout. Editors that claim to handle this either fail on real-world
         PDFs or flatten the page to an image first (which destroys text searchability for the

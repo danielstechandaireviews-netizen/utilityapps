@@ -226,7 +226,7 @@ export function VoiceRecorder() {
           <p className="text-xs font-semibold uppercase tracking-wider text-success-700 dark:text-success-300">
             Your recording
           </p>
-          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          { }
           <audio src={recordedUrl} controls className="mt-2 w-full" />
           <div className="mt-3 flex flex-wrap gap-2">
             <a

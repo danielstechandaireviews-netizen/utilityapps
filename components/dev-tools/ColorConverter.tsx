@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AlertTriangle, Check, Copy } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 
 // CSS Color Module Level 4 named colours.
 const NAMED_COLORS: Record<string, string> = {
@@ -163,10 +162,13 @@ export function ColorConverter() {
     : { backgroundColor: "#fff" };
 
   // Sync input when user picks via the native colour picker.
+  // Adjusted during render (not in an effect); keeps the last valid colour
+  // while the text input holds something unparseable.
   const [picker, setPicker] = useState("#0066ff");
-  useEffect(() => {
-    if (parsed) setPicker(`#${[parsed.r, parsed.g, parsed.b].map((n) => n.toString(16).padStart(2, "0")).join("")}`);
-  }, [parsed]);
+  const parsedHex = parsed
+    ? `#${[parsed.r, parsed.g, parsed.b].map((n) => n.toString(16).padStart(2, "0")).join("")}`
+    : null;
+  if (parsedHex && parsedHex !== picker) setPicker(parsedHex);
 
   const handleCopy = async (key: string, value: string) => {
     await navigator.clipboard.writeText(value);

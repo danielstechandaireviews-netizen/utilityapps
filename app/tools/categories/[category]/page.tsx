@@ -13,7 +13,7 @@ import {
   jsonLdString,
 } from "@/lib/schema";
 import { TOOLS, type Tool } from "@/lib/tools";
-import { SITE_CONFIG, formatNumber } from "@/lib/utils";
+import { SITE_CONFIG } from "@/lib/utils";
 
 interface RouteParams {
   params: Promise<{ category: string }>;

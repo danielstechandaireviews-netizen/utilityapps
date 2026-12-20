@@ -4,7 +4,6 @@ import { GoogleSignInButton } from "@/components/business-card/GoogleSignInButto
 import { UsernameSetup } from "@/components/business-card/UsernameSetup";
 import { CreateCardShell } from "@/components/business-card/CreateCardShell";
 import { getBcUser, getSessionUser } from "@/lib/businessCard/auth";
-import { SITE_CONFIG } from "@/lib/utils";
 
 /**
  * /tools/business-card/create — the onboarding + creation flow.

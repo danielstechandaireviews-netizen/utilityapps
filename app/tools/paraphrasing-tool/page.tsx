@@ -38,7 +38,7 @@ export default function ParaphrasingToolPage() {
         faqItems={getStudentFaqs(TOOL_ID)}
         seoContent={
           <article>
-            <h2>What paraphrasing is — and isn't</h2>
+            <h2>What paraphrasing is — and isn&apos;t</h2>
             <p>
               Paraphrasing means restating an idea in your own words. It&apos;s a legitimate,
               everyday writing skill — useful when your own draft is wordy, repetitive, or

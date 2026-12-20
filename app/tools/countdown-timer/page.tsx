@@ -83,9 +83,9 @@ function SeoContent() {
       <h2>Time zones</h2>
       <p>
         Internally the target moment is stored as a UTC timestamp. Each viewer
-        sees the same moment translated into their own local time, so you don't
-        need to think about who's reading from where. If you set a target of
-        "1 January 09:00" in London, a viewer in Tokyo sees the countdown to
+        sees the same moment translated into their own local time, so you don&apos;t
+        need to think about who&apos;s reading from where. If you set a target of
+        &quot;1 January 09:00&quot; in London, a viewer in Tokyo sees the countdown to
         the same exact moment (which is 18:00 their local time on the same date).
       </p>
 

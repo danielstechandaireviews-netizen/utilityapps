@@ -69,7 +69,7 @@ function SeoContent() {
       <h2>What lossless trimming means</h2>
       <p>
         Most online trimmers re-encode your video on the way out, which throws
-        away quality even if the file looks fine. This trimmer uses ffmpeg's{" "}
+        away quality even if the file looks fine. This trimmer uses ffmpeg&apos;s{" "}
         <strong>stream-copy</strong> mode: it locates the nearest keyframes to
         your start and end points and packages only the bytes between them. The
         video and audio tracks are bit-identical to the source between those

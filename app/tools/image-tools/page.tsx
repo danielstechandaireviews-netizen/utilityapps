@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Cloud,
   Cpu,
-  Layers,
   Lock,
   ShieldCheck,
   Sparkles,

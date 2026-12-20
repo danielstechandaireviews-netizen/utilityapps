@@ -147,7 +147,7 @@ export function CountdownTimer() {
               className="text-5xl font-bold tracking-tight sm:text-6xl"
               style={{ color: accent.color }}
             >
-              Time's up!
+              Time&apos;s up!
             </p>
             {state.whenDoneMessage && (
               <p className="text-lg text-surface-700 dark:text-surface-200">{state.whenDoneMessage}</p>

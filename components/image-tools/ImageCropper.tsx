@@ -338,7 +338,7 @@ export function ImageCropper() {
   const scaleY = originalDims && containerSize.height ? containerSize.height / originalDims.height : 1;
 
   // ───── Pointer handlers ─────
-  const onHandlePointerDown = (handle: Handle) => (e: React.PointerEvent) => {
+  const onHandlePointerDown = (handle: Handle, e: React.PointerEvent) => {
     e.preventDefault();
     e.stopPropagation();
     if (!originalDims) return;
@@ -493,7 +493,7 @@ export function ImageCropper() {
                       height: crop.h * scaleY,
                     }}
                     className="absolute touch-none cursor-move"
-                    onPointerDown={onHandlePointerDown("body")}
+                    onPointerDown={(e) => onHandlePointerDown("body", e)}
                   >
                     {/* Border */}
                     <div className="pointer-events-none absolute inset-0 border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.5)]" />
@@ -514,14 +514,14 @@ export function ImageCropper() {
                     </div>
 
                     {/* Handles */}
-                    <HandleDot pos="tl" onPointerDown={onHandlePointerDown("tl")} />
-                    <HandleDot pos="t" onPointerDown={onHandlePointerDown("t")} />
-                    <HandleDot pos="tr" onPointerDown={onHandlePointerDown("tr")} />
-                    <HandleDot pos="r" onPointerDown={onHandlePointerDown("r")} />
-                    <HandleDot pos="br" onPointerDown={onHandlePointerDown("br")} />
-                    <HandleDot pos="b" onPointerDown={onHandlePointerDown("b")} />
-                    <HandleDot pos="bl" onPointerDown={onHandlePointerDown("bl")} />
-                    <HandleDot pos="l" onPointerDown={onHandlePointerDown("l")} />
+                    <HandleDot pos="tl" onPointerDown={(e) => onHandlePointerDown("tl", e)} />
+                    <HandleDot pos="t" onPointerDown={(e) => onHandlePointerDown("t", e)} />
+                    <HandleDot pos="tr" onPointerDown={(e) => onHandlePointerDown("tr", e)} />
+                    <HandleDot pos="r" onPointerDown={(e) => onHandlePointerDown("r", e)} />
+                    <HandleDot pos="br" onPointerDown={(e) => onHandlePointerDown("br", e)} />
+                    <HandleDot pos="b" onPointerDown={(e) => onHandlePointerDown("b", e)} />
+                    <HandleDot pos="bl" onPointerDown={(e) => onHandlePointerDown("bl", e)} />
+                    <HandleDot pos="l" onPointerDown={(e) => onHandlePointerDown("l", e)} />
                   </div>
                 )}
               </div>

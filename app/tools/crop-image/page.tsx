@@ -92,15 +92,15 @@ function SeoContent() {
         The <strong>visual editor</strong> shows your image full-width with
         an overlay rectangle. Drag the body to move the crop around, drag
         any of the eight handles to resize. The crop coordinates are tracked
-        in the original image's pixel space, so what you see in the preview
-        is exactly what you'll get on download — there's no surprise
+        in the original image&apos;s pixel space, so what you see in the preview
+        is exactly what you&apos;ll get on download — there&apos;s no surprise
         rescaling at the end.
       </p>
       <p>
         Switch to <strong>Pixel mode</strong> when you need exact numbers:
         cropping to a fixed banner size, exporting a slice at known offsets,
-        or matching another image's framing. All four inputs are clamped to
-        the image bounds automatically, so you'll never produce an invalid
+        or matching another image&apos;s framing. All four inputs are clamped to
+        the image bounds automatically, so you&apos;ll never produce an invalid
         crop.
       </p>
 
@@ -128,13 +128,13 @@ function SeoContent() {
         same advice: place your subject (the eye in a portrait, the horizon
         in a landscape) along one of those lines, or at one of the four
         intersections, and the composition immediately feels more balanced.
-        It's a fast trick that beats centring almost every time.
+        It&apos;s a fast trick that beats centring almost every time.
       </p>
 
       <h2>Why crop in the browser</h2>
       <p>
         Browser-based cropping has three big advantages over a desktop image
-        editor or a cloud service: it's instant (no upload wait), it's
+        editor or a cloud service: it&apos;s instant (no upload wait), it&apos;s
         private (your files never leave your device), and it works on every
         operating system that runs a modern browser — including phones and
         tablets. The Canvas API used under the hood is the same engine that

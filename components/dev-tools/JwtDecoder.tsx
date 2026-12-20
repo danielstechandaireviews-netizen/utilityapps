@@ -179,7 +179,7 @@ export function JwtDecoder() {
             {verifyResult === "valid" && <><Check className="h-3.5 w-3.5" /> Signature is valid</>}
             {verifyResult === "invalid" && <><AlertTriangle className="h-3.5 w-3.5" /> Signature is invalid</>}
             {verifyResult === "unsupported" && (
-              <><AlertTriangle className="h-3.5 w-3.5" /> Asymmetric algorithms aren't verified here — only HS256/HS384/HS512.</>
+              <><AlertTriangle className="h-3.5 w-3.5" /> Asymmetric algorithms aren&apos;t verified here — only HS256/HS384/HS512.</>
             )}
           </p>
         )}

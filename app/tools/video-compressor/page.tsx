@@ -94,7 +94,7 @@ function SeoContent() {
         are typically 70–85% smaller than the source. <strong>Medium</strong>{" "}
         (CRF 28, recommended) lands at 50–70% savings with no perceptible quality
         loss for the vast majority of footage. <strong>High</strong> (CRF 22)
-        keeps the file near archival quality, useful for source masters you'll
+        keeps the file near archival quality, useful for source masters you&apos;ll
         re-edit later.
       </p>
 
@@ -102,7 +102,7 @@ function SeoContent() {
       <p>
         Every byte of the transcode happens locally in your browser. The video
         never leaves your device, so the compressor is safe to use for personal
-        footage, client work under NDA, or anything else you wouldn't upload to
+        footage, client work under NDA, or anything else you wouldn&apos;t upload to
         a third-party server. The only thing we log is anonymous tool-visit
         counts, the same as every other page on the site.
       </p>

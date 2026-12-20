@@ -85,17 +85,6 @@ export function CardForm({
 
   const limits = PLAN_LIMITS[plan];
 
-  // Auto-save on edit mode; explicit submit on create.
-  useEffect(() => {
-    if (mode.kind !== "edit") return;
-    if (!savedAt && !values.updated_at) return; // don't fire on first mount
-    const t = setTimeout(async () => {
-      await autosave();
-    }, 1000);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values]);
-
   const autosave = async () => {
     if (mode.kind !== "edit") return;
     setBusy(true);
@@ -119,6 +108,17 @@ export function CardForm({
       setBusy(false);
     }
   };
+
+  // Auto-save on edit mode; explicit submit on create.
+  useEffect(() => {
+    if (mode.kind !== "edit") return;
+    if (!savedAt && !values.updated_at) return; // don't fire on first mount
+    const t = setTimeout(async () => {
+      await autosave();
+    }, 1000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values]);
 
   const submit = async () => {
     if (mode.kind !== "create") return;

@@ -64,7 +64,7 @@ function SeoContent() {
       <h2>Why some PDFs open sideways</h2>
       <p>
         Scanners and phone-camera apps often save pages with a wrong rotation flag. The page
-        content is fine — it's just the metadata telling viewers how to display it that's off.
+        content is fine — it&apos;s just the metadata telling viewers how to display it that&apos;s off.
         Rotating with this tool corrects the flag rather than re-rendering the pixels, so the
         result stays crisp and the file size barely changes.
       </p>
@@ -78,7 +78,7 @@ function SeoContent() {
       <h2>Saves the rotation flag, not pixels</h2>
       <p>
         Some online tools rotate by re-rendering each page as an image — fast but it destroys
-        selectable text. This tool sets the PDF's per-page rotation property and re-saves the file,
+        selectable text. This tool sets the PDF&apos;s per-page rotation property and re-saves the file,
         which means the underlying text remains searchable and copy-pastable.
       </p>
     </article>

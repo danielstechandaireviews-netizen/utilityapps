@@ -178,7 +178,7 @@ function ResultCard({ result }: { result: VideoRunResult }) {
         <div className="aspect-video overflow-hidden rounded-xl bg-black">
           {result.audio ? (
             <div className="flex h-full w-full items-center justify-center bg-surface-900 px-4">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              { }
               {url && <audio src={url} controls className="w-full" />}
             </div>
           ) : (

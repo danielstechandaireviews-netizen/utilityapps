@@ -18,7 +18,7 @@ import {
   jsonLdString,
 } from "@/lib/schema";
 import { TOOLS, TOOLS_BY_ID, type Tool } from "@/lib/tools";
-import { SITE_CONFIG, cn, formatNumber } from "@/lib/utils";
+import { SITE_CONFIG, cn } from "@/lib/utils";
 
 interface RouteParams {
   params: Promise<{ slug: string }>;

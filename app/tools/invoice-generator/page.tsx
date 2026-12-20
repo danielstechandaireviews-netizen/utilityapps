@@ -78,23 +78,23 @@ function SeoContent() {
       <p>
         Pick from USD, EUR, GBP, NGN, INR, CAD, AUD, JPY, CNY, and ZAR — the
         currency symbol and number formatting are applied automatically using
-        the browser's Intl API, so amounts render correctly for the locale
-        you've picked.
+        the browser&apos;s Intl API, so amounts render correctly for the locale
+        you&apos;ve picked.
       </p>
 
       <h2>Branding with your logo</h2>
       <p>
         Upload a PNG or JPG of your logo and it appears in the top-left of
         the PDF. Because the upload happens in your browser, the logo file
-        never leaves your device — there's no signup, no account, no logo
-        gallery on someone else's server.
+        never leaves your device — there&apos;s no signup, no account, no logo
+        gallery on someone else&apos;s server.
       </p>
 
       <h2>Auto-saving</h2>
       <p>
-        Every keystroke is saved to your browser's local storage so accidental
-        tab closes don't wipe out a half-filled invoice. When you start a
-        completely new invoice for a different client, hit "Reset form" to
+        Every keystroke is saved to your browser&apos;s local storage so accidental
+        tab closes don&apos;t wipe out a half-filled invoice. When you start a
+        completely new invoice for a different client, hit &quot;Reset form&quot; to
         clear the saved details.
       </p>
 

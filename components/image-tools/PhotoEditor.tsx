@@ -154,7 +154,8 @@ export function PhotoEditor() {
   const historyRef = useRef<string[]>([]);
   const historyIdxRef = useRef(-1);
   const isRestoringRef = useRef(false);
-  const [historyTick, setHistoryTick] = useState(0); // forces undo/redo button re-eval
+  // Mirror of the ref-based history position, so undo/redo buttons re-render.
+  const [historyPos, setHistoryPos] = useState({ idx: -1, len: 0 });
 
   // Tab state
   const [adjust, setAdjust] = useState<AdjustState>(ADJUST_DEFAULTS);
@@ -167,6 +168,24 @@ export function PhotoEditor() {
   // Download
   const [outputFormat, setOutputFormat] = useState<OutputFormat>("png");
   const [outputQuality, setOutputQuality] = useState(95);
+
+  // ───── History helpers ─────
+  // Declared before the canvas-init effect, whose event handlers call it.
+  const snapshotHistory = useCallback(() => {
+    const c = fabricRef.current;
+    if (!c) return;
+    const snap = JSON.stringify(c.toJSON());
+    // Truncate any "future" beyond current index when a new edit happens.
+    historyRef.current = historyRef.current.slice(0, historyIdxRef.current + 1);
+    historyRef.current.push(snap);
+    // Cap at 50 to keep memory bounded.
+    if (historyRef.current.length > 50) {
+      historyRef.current.shift();
+    } else {
+      historyIdxRef.current += 1;
+    }
+    setHistoryPos({ idx: historyIdxRef.current, len: historyRef.current.length });
+  }, []);
 
   // ───── Initialise Fabric canvas (deferred to avoid SSR issues) ─────
   useEffect(() => {
@@ -215,23 +234,6 @@ export function PhotoEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ───── History helpers ─────
-  const snapshotHistory = useCallback(() => {
-    const c = fabricRef.current;
-    if (!c) return;
-    const snap = JSON.stringify(c.toJSON());
-    // Truncate any "future" beyond current index when a new edit happens.
-    historyRef.current = historyRef.current.slice(0, historyIdxRef.current + 1);
-    historyRef.current.push(snap);
-    // Cap at 50 to keep memory bounded.
-    if (historyRef.current.length > 50) {
-      historyRef.current.shift();
-    } else {
-      historyIdxRef.current += 1;
-    }
-    setHistoryTick((t) => t + 1);
-  }, []);
-
   const restoreSnapshot = useCallback(async (json: string) => {
     const c = fabricRef.current;
     if (!c) return;
@@ -248,21 +250,18 @@ export function PhotoEditor() {
     if (historyIdxRef.current <= 0) return;
     historyIdxRef.current -= 1;
     void restoreSnapshot(historyRef.current[historyIdxRef.current]);
-    setHistoryTick((t) => t + 1);
+    setHistoryPos({ idx: historyIdxRef.current, len: historyRef.current.length });
   }, [restoreSnapshot]);
 
   const redo = useCallback(() => {
     if (historyIdxRef.current >= historyRef.current.length - 1) return;
     historyIdxRef.current += 1;
     void restoreSnapshot(historyRef.current[historyIdxRef.current]);
-    setHistoryTick((t) => t + 1);
+    setHistoryPos({ idx: historyIdxRef.current, len: historyRef.current.length });
   }, [restoreSnapshot]);
 
-  // Read historyTick so React re-evaluates canUndo/canRedo every time
-  // setHistoryTick fires — the ref-based history doesn't trigger renders on its own.
-  void historyTick;
-  const canUndo = historyIdxRef.current > 0;
-  const canRedo = historyIdxRef.current < historyRef.current.length - 1;
+  const canUndo = historyPos.idx > 0;
+  const canRedo = historyPos.idx < historyPos.len - 1;
 
   // ───── File intake → load onto canvas ─────
   const onFilesSelected = useCallback(async (selected: File[]) => {
@@ -298,7 +297,7 @@ export function PhotoEditor() {
       // Reset history so the loaded image is the baseline.
       historyRef.current = [JSON.stringify(c.toJSON())];
       historyIdxRef.current = 0;
-      setHistoryTick((t) => t + 1);
+      setHistoryPos({ idx: historyIdxRef.current, len: historyRef.current.length });
       setHasImage(true);
       setAdjust(ADJUST_DEFAULTS);
     } finally {
@@ -714,20 +713,6 @@ export function PhotoEditor() {
   }, [snapshotHistory]);
 
   // ───── Tab actions: Draw ─────
-  const setDrawingActive = useCallback(
-    async (active: boolean) => {
-      const c = fabricRef.current;
-      if (!c) return;
-      c.isDrawingMode = active;
-      if (active) {
-        await syncBrush();
-      }
-      setDrawing(active);
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    []
-  );
-
   const syncBrush = useCallback(async () => {
     const c = fabricRef.current;
     if (!c) return;
@@ -742,6 +727,19 @@ export function PhotoEditor() {
     brush.color = hexToRgba(brushColor, a);
     c.freeDrawingBrush = brush;
   }, [brushColor, brushOpacity, brushSize, brushType]);
+
+  const setDrawingActive = useCallback(
+    async (active: boolean) => {
+      const c = fabricRef.current;
+      if (!c) return;
+      c.isDrawingMode = active;
+      if (active) {
+        await syncBrush();
+      }
+      setDrawing(active);
+    },
+    [syncBrush]
+  );
 
   // Keep brush in sync while drawing tab is active.
   useEffect(() => {

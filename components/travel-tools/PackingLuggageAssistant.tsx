@@ -223,7 +223,6 @@ function PackingPanel() {
   const [hydrated, setHydrated] = useState(false);
   const [newItem, setNewItem] = useState("");
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     const saved = readPacking();
     if (saved) setState(saved);
@@ -624,7 +623,7 @@ function LuggagePanel() {
       </ul>
 
       <p className="text-xs text-surface-500 dark:text-surface-400">
-        Last reviewed {LAST_UPDATED}. Always confirm on the airline's own site before flying —
+        Last reviewed {LAST_UPDATED}. Always confirm on the airline&apos;s own site before flying —
         rules change.
       </p>
     </div>

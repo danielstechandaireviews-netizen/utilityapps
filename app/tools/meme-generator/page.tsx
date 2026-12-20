@@ -104,7 +104,7 @@ function SeoContent() {
       <p>
         Every keystroke updates the canvas. Change the font, the colour,
         the outline width or the uppercase setting and the preview
-        re-renders the moment your hand leaves the slider. No "process"
+        re-renders the moment your hand leaves the slider. No &quot;process&quot;
         button, no waiting — the meme you see is the meme that&apos;ll
         download.
       </p>

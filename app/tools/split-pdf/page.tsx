@@ -70,7 +70,7 @@ function SeoContent() {
       </p>
       <p>
         <strong>Per-page mode</strong> is the right pick when you want to break a PDF into atomic
-        files — every page becomes its own PDF. Browsers can't reliably trigger many simultaneous
+        files — every page becomes its own PDF. Browsers can&apos;t reliably trigger many simultaneous
         downloads, so all the per-page PDFs are zipped together for a single download.
       </p>
       <h2>Page-range syntax</h2>

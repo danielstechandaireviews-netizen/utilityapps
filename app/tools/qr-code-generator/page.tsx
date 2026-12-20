@@ -444,7 +444,7 @@ export default function QrCodeGeneratorPage() {
                 </p>
                 <p>
                   A <strong>dynamic</strong> QR code encodes a short URL
-                  pointing to a redirect service (the QR provider's server),
+                  pointing to a redirect service (the QR provider&apos;s server),
                   which then forwards the scanner to the real destination.
                   This lets the owner change the destination after printing
                   and see scan analytics — but it also means the code is
@@ -453,7 +453,7 @@ export default function QrCodeGeneratorPage() {
                   for dynamic codes.
                 </p>
                 <p>
-                  This generator only makes static codes. That's the honest
+                  This generator only makes static codes. That&apos;s the honest
                   trade-off: no analytics and no post-print editing, but
                   your code works on day one, in ten years, and after we
                   stop existing. For 95% of use cases — sharing a URL,
@@ -470,7 +470,7 @@ export default function QrCodeGeneratorPage() {
                 <li>
                   <strong>vCard</strong> — sales, freelancers, and consultants
                   who want scanners to save their contact directly to the
-                  phone's address book. Great alternative to a physical
+                  phone&apos;s address book. Great alternative to a physical
                   business card at conferences.
                 </li>
                 <li>
@@ -485,7 +485,7 @@ export default function QrCodeGeneratorPage() {
                 </li>
                 <li>
                   <strong>Event</strong> — RSVPs, meetups, and printed
-                  invitations. Scanning adds the event to the phone's
+                  invitations. Scanning adds the event to the phone&apos;s
                   calendar in one tap.
                 </li>
                 <li>
@@ -519,7 +519,7 @@ export default function QrCodeGeneratorPage() {
                 </li>
                 <li>
                   <strong>Quiet zone.</strong> QR codes need clear whitespace
-                  around them, usually four modules wide. Don't put text or
+                  around them, usually four modules wide. Don&apos;t put text or
                   graphics right up against the edge or scanners struggle to
                   find the position markers.
                 </li>
@@ -532,7 +532,7 @@ export default function QrCodeGeneratorPage() {
                 <li>
                   <strong>Test before printing.</strong> Scan the on-screen
                   preview with your own phone camera before you send anything
-                  to print. If it fails on the screen, it'll fail on the
+                  to print. If it fails on the screen, it&apos;ll fail on the
                   poster.
                 </li>
               </ul>
@@ -546,8 +546,8 @@ export default function QrCodeGeneratorPage() {
                 lose part of the code and still decode it. The four
                 error-correction levels (L, M, Q, H) trade code density for
                 recovery: at Level H, roughly 30% of the code can be missing
-                or damaged and it still scans. That's exactly what happens
-                when you embed a logo in the centre — you're deliberately
+                or damaged and it still scans. That&apos;s exactly what happens
+                when you embed a logo in the centre — you&apos;re deliberately
                 deleting the modules under the logo and asking the
                 error-correction blocks to fill them in. This tool
                 auto-raises to H the moment you upload a logo, so codes with
@@ -563,7 +563,7 @@ export default function QrCodeGeneratorPage() {
                   <strong>SVG</strong> is the right pick whenever the code
                   might be resized — business cards, flyers, posters,
                   packaging, PDFs. SVG is vector, so it stays pixel-perfect
-                  at any dimension. It's also the smallest file for simple
+                  at any dimension. It&apos;s also the smallest file for simple
                   codes.
                 </p>
                 <p>
@@ -575,9 +575,9 @@ export default function QrCodeGeneratorPage() {
                 </p>
                 <p>
                   <strong>JPG</strong> is only worth downloading when a
-                  system you can't control specifically demands JPG. It's a
+                  system you can&apos;t control specifically demands JPG. It&apos;s a
                   lossy format, so compression artifacts can accumulate
-                  around the code's edges and make it harder to scan
+                  around the code&apos;s edges and make it harder to scan
                   reliably. Prefer PNG or SVG whenever the choice is yours.
                 </p>
               </>

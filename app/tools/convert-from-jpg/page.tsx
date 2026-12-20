@@ -133,7 +133,7 @@ function SeoContent() {
         Bulk format conversion uses the Canvas API. GIF encoding uses Web
         Workers shipped from your browser. Neither path uploads your files
         anywhere — perfect when the photos are personal, the screenshots
-        are confidential, or you're on a flaky connection.
+        are confidential, or you&apos;re on a flaky connection.
       </p>
     </article>
   );

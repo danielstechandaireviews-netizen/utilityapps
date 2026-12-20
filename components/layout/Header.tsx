@@ -10,7 +10,6 @@ import {
   Menu,
   Moon,
   Search,
-  Sparkles,
   Sun,
   X,
 } from "lucide-react";

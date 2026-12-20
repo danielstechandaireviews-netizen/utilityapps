@@ -18,7 +18,6 @@ import {
   type MemeTemplate,
 } from "@/lib/imageTools";
 import { downloadFile } from "@/lib/imageProcessing";
-import { cn } from "@/lib/utils";
 
 const TOOL_ID = "meme-generator";
 const CONFIG = IMAGE_TOOLS_CONFIG[TOOL_ID];
@@ -198,7 +197,9 @@ export function MemeGenerator() {
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlayLayerRef = useRef<HTMLDivElement>(null);
-  const backgroundImgRef = useRef<HTMLImageElement | null>(null);
+  // Kept in state (not a ref) so canvas size and drawing update once the
+  // uploaded image has actually finished loading.
+  const [backgroundImg, setBackgroundImg] = useState<HTMLImageElement | null>(null);
   const drawSeqRef = useRef(0);
   const dragRef = useRef<{
     id: string;
@@ -227,7 +228,7 @@ export function MemeGenerator() {
       if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
       setUploadedFile(null);
       setUploadedUrl(null);
-      backgroundImgRef.current = null;
+      setBackgroundImg(null);
       setTopText(template.topTextDefault);
       setBottomText(template.bottomTextDefault);
     },
@@ -245,9 +246,9 @@ export function MemeGenerator() {
       setSelectedTemplate(null);
       try {
         const img = await loadImg(url);
-        backgroundImgRef.current = img;
+        setBackgroundImg(img);
       } catch {
-        backgroundImgRef.current = null;
+        setBackgroundImg(null);
       }
     },
     [uploadedUrl]
@@ -261,7 +262,7 @@ export function MemeGenerator() {
 
   // ───── Compute canvas size ─────
   const canvasSize = useMemo(() => {
-    const img = backgroundImgRef.current;
+    const img = backgroundImg;
     if (img && img.naturalWidth && img.naturalHeight) {
       const scale = Math.min(1, 1200 / img.naturalWidth);
       return {
@@ -270,10 +271,7 @@ export function MemeGenerator() {
       };
     }
     return { w: 720, h: 720 };
-  }, // backgroundImgRef.current is a ref - changes don't trigger this, but
-  // we manually call requestDraw after setting it. Tracked via uploadedUrl/selectedTemplate.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  [uploadedUrl, selectedTemplate]);
+  }, [backgroundImg]);
 
   // ───── Draw ─────
   const draw = useCallback(async () => {
@@ -287,8 +285,8 @@ export function MemeGenerator() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // Background
-    if (backgroundImgRef.current) {
-      ctx.drawImage(backgroundImgRef.current, 0, 0, canvas.width, canvas.height);
+    if (backgroundImg) {
+      ctx.drawImage(backgroundImg, 0, 0, canvas.width, canvas.height);
     } else if (selectedTemplate) {
       const pair = parseGradient(selectedTemplate.imageUrl);
       if (pair) drawGradientBg(ctx, canvas.width, canvas.height, pair[0], pair[1]);
@@ -335,28 +333,13 @@ export function MemeGenerator() {
         maxWidth
       );
     }
-  }, [bottomText, canvasSize.h, canvasSize.w, overlays, selectedTemplate, style, topText]);
+  }, [backgroundImg, bottomText, canvasSize.h, canvasSize.w, overlays, selectedTemplate, style, topText]);
 
-  // Redraw whenever inputs change. We also call draw() once after setting
-  // backgroundImgRef inside pickFile via a microtask below.
+  // Redraw whenever inputs change (including the background image loading).
   useEffect(() => {
     void draw();
   }, [draw]);
 
-  // After picking a user image, we need to draw once the ref is hooked up.
-  // pickFile loads asynchronously, so we trigger a redraw when uploadedUrl flips.
-  useEffect(() => {
-    if (!uploadedUrl) return;
-    let cancelled = false;
-    (async () => {
-      // Wait a microtask so backgroundImgRef.current is up to date.
-      await Promise.resolve();
-      if (!cancelled) void draw();
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [uploadedUrl, draw]);
 
   // ───── Overlay drag (advanced mode) ─────
   const onOverlayPointerDown = (id: string) => (e: React.PointerEvent) => {
@@ -499,7 +482,7 @@ export function MemeGenerator() {
                 type="button"
                 onClick={() => {
                   if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
-                  backgroundImgRef.current = null;
+                  setBackgroundImg(null);
                   setSelectedTemplate(null);
                   setUploadedFile(null);
                   setUploadedUrl(null);

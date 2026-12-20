@@ -92,7 +92,7 @@ function SeoContent() {
       <h2>PNG vs SVG output</h2>
       <p>
         <strong>PNG</strong> is the safe default — every label printer and
-        document tool accepts it. It's exported at 2× resolution so it stays
+        document tool accepts it. It&apos;s exported at 2× resolution so it stays
         crisp at the size you place it. <strong>SVG</strong> is vector, so it
         scales to any size without pixelation — ideal for print labels,
         packaging artwork, and Adobe Illustrator workflows.

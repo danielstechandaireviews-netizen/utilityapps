@@ -85,7 +85,7 @@ export function SizeConverter() {
         </div>
       ) : value.trim() ? (
         <p className="rounded-xl border border-dashed border-surface-200 bg-white px-4 py-6 text-center text-sm text-surface-500 dark:border-surface-800 dark:bg-surface-900">
-          That size isn't in the {region} column of the {SIZE_CATEGORY_LABELS[category].toLowerCase()} table. Try a value from the list below.
+          That size isn&apos;t in the {region} column of the {SIZE_CATEGORY_LABELS[category].toLowerCase()} table. Try a value from the list below.
         </p>
       ) : null}
 
@@ -140,15 +140,15 @@ export function SizeConverter() {
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-500" />
         <span>
           Sizing varies between brands. For the closest fit, measure foot length in cm for shoes
-          and check the brand's own clothing chart against your body measurements.
+          and check the brand&apos;s own clothing chart against your body measurements.
         </span>
       </p>
 
       <p className="inline-flex items-start gap-2 rounded-xl bg-surface-50 px-3.5 py-2.5 text-xs text-surface-600 dark:bg-surface-800/60 dark:text-surface-300">
         <Ruler className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-500" />
         <span>
-          Kids' clothing in the EU and JP is measured by the child's height in centimetres rather
-          than by age — pick by your child's measured height for the best fit.
+          Kids&apos; clothing in the EU and JP is measured by the child&apos;s height in centimetres rather
+          than by age — pick by your child&apos;s measured height for the best fit.
         </span>
       </p>
     </div>

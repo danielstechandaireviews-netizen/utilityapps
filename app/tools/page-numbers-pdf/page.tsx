@@ -77,7 +77,7 @@ function SeoContent() {
       </p>
       <h2>Starting number</h2>
       <p>
-        If the first page is a cover sheet or table of contents that shouldn't be numbered as
+        If the first page is a cover sheet or table of contents that shouldn&apos;t be numbered as
         &ldquo;1&rdquo;, set the start number to whatever value you want the first stamped page to
         show. The tool numbers all pages — but lets you pick where the count begins.
       </p>

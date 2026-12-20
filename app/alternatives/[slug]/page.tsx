@@ -17,7 +17,7 @@ import {
   getToolIdsForCompetitor,
   type Competitor,
 } from "@/lib/competitorComparisons";
-import { getIcon } from "@/lib/icons";
+import { ToolIcon } from "@/lib/icons";
 import {
   generateBreadcrumbSchema,
   generateFAQSchema,
@@ -214,7 +214,6 @@ function AlternativeCard({
   tool: Tool;
   competitor: Competitor;
 }) {
-  const Icon = getIcon(tool.icon);
   const accent = CATEGORY_COLOR[tool.category] ?? "#0066FF";
 
   return (
@@ -225,7 +224,7 @@ function AlternativeCard({
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-white shadow-md"
           style={{ backgroundColor: accent }}
         >
-          <Icon className="h-6 w-6" />
+          <ToolIcon name={tool.icon} className="h-6 w-6" />
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="text-base font-bold text-surface-900 dark:text-white">

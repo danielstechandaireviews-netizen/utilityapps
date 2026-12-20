@@ -61,10 +61,10 @@ export default function SignPdfPage() {
 function SeoContent() {
   return (
     <article>
-      <h2>What this tool does (and doesn't)</h2>
+      <h2>What this tool does (and doesn&apos;t)</h2>
       <p>
         This is an <strong>electronic signature</strong> tool: it embeds a drawn signature image
-        onto a PDF page, in your browser, without uploading the file anywhere. It's appropriate for
+        onto a PDF page, in your browser, without uploading the file anywhere. It&apos;s appropriate for
         the vast majority of day-to-day agreements — internal forms, NDAs with collaborators,
         vendor approvals, freelance contracts.
       </p>

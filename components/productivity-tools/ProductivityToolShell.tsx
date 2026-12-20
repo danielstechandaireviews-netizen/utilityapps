@@ -7,7 +7,7 @@ import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolFAQ, type FAQItem } from "@/components/tools/ToolFAQ";
 import { ToolRatingBadge } from "@/components/tools/ToolRatingBadge";
 import { ToolVsLinks } from "@/components/tools/ToolVsLinks";
-import { getIcon } from "@/lib/icons";
+import { ToolIcon } from "@/lib/icons";
 import {
   PRODUCTIVITY_TOOL_PUBLISHED,
   getProductivityFeatureList,
@@ -54,7 +54,6 @@ export async function ProductivityToolShell({
   className,
 }: ProductivityToolShellProps) {
   const tool = TOOLS_BY_ID[toolId];
-  const Icon = getIcon(tool?.icon ?? "Sparkles");
   const related = getRelatedProductivityTools(toolId);
   const steps = howToSteps ?? getProductivityHowTo(toolId);
   const rating = await getCachedToolRating(toolId);
@@ -88,7 +87,7 @@ export async function ProductivityToolShell({
           aria-hidden="true"
           className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-accent-500 to-accent-700 text-white shadow-md"
         >
-          <Icon className="h-7 w-7" />
+          <ToolIcon name={tool?.icon ?? "Sparkles"} className="h-7 w-7" />
         </span>
         <div className="flex-1 space-y-3">
           <h1 className="text-3xl font-bold tracking-tight text-surface-900 sm:text-4xl dark:text-white">

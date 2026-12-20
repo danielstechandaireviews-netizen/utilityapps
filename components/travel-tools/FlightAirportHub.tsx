@@ -223,7 +223,7 @@ function CabinBagPanel() {
       <AirlineCard airline={airline} />
 
       <p className="text-xs text-surface-500 dark:text-surface-400">
-        Last reviewed {LAST_UPDATED}. Verify on the airline's website before flying — rules change.
+        Last reviewed {LAST_UPDATED}. Verify on the airline&apos;s website before flying — rules change.
       </p>
     </div>
   );

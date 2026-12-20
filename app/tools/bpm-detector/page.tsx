@@ -45,7 +45,7 @@ export default function BpmDetectorPage() {
               drums and snares. It then histograms the time between those peaks and converts the
               most common interval into beats per minute.
             </p>
-            <h2>When it works well — and when it doesn't</h2>
+            <h2>When it works well — and when it doesn&apos;t</h2>
             <p>
               Detection is reliable (±2 BPM) for music with a clear, steady beat: electronic, pop,
               rock, hip-hop, dance. Genres without prominent percussion — ambient, classical,

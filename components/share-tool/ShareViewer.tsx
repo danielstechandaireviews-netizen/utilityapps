@@ -52,17 +52,6 @@ export function ShareViewer({ slug, type, hasPassword }: Props) {
   const [reported, setReported] = useState(false);
   const [reporting, setReporting] = useState(false);
 
-  // First fetch: if no password, hit /access straight away. Otherwise show
-  // the password prompt and wait for the user to submit it.
-  useEffect(() => {
-    if (hasPassword) {
-      setState({ kind: "password-required" });
-      return;
-    }
-    void fetchContent("");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hasPassword]);
-
   const fetchContent = async (password: string) => {
     setState({ kind: "loading" });
     try {
@@ -151,6 +140,17 @@ export function ShareViewer({ slug, type, hasPassword }: Props) {
       setState({ kind: "error", message: "Couldn't reach the server." });
     }
   };
+
+  // First fetch: if no password, hit /access straight away. Otherwise show
+  // the password prompt and wait for the user to submit it.
+  useEffect(() => {
+    if (hasPassword) {
+      setState({ kind: "password-required" });
+      return;
+    }
+    void fetchContent("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasPassword]);
 
   const report = async () => {
     if (reported || reporting) return;

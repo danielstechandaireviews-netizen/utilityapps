@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -43,7 +43,7 @@ export function ProcessingProgress({
   className,
 }: ProcessingProgressProps) {
   const clamped = Math.min(100, Math.max(0, progress));
-  const startedAt = useRef<number>(Date.now());
+  const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export function ProcessingProgress({
   }, []);
 
   // Linear extrapolation: if 30 % done in 6 s, total ≈ 20 s, remaining ≈ 14 s.
-  const elapsedMs = now - startedAt.current;
+  const elapsedMs = now - startedAt;
   const ratePerMs = clamped > 0 ? clamped / elapsedMs : 0;
   const remainingMs = ratePerMs > 0 ? (100 - clamped) / ratePerMs : Infinity;
   const remainingSecs = remainingMs / 1000;

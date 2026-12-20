@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Bell, BellOff, Check, Pause, Play, Plus, RotateCcw, Settings, Trash2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -125,22 +125,6 @@ export function PomodoroTimer() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
   }, [settings, tasks, completedPomodoros, activeTaskId]);
 
-  // Tick every 250ms using the absolute end time so background tabs stay accurate.
-  useEffect(() => {
-    if (!running || endsAt === null) return;
-    const tick = () => {
-      const r = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
-      setRemaining(r);
-      if (r <= 0) {
-        finishPhase();
-      }
-    };
-    tick();
-    const id = window.setInterval(tick, 250);
-    return () => window.clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, endsAt]);
-
   // Mirror remaining time into the document title so the user sees it from any tab.
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -221,6 +205,25 @@ export function PomodoroTimer() {
       setRemaining(phaseDuration("work"));
     }
   }
+
+  // Always runs the latest finishPhase (current settings, phase and counts),
+  // without restarting the ticking interval when those change.
+  const onPhaseEnd = useEffectEvent(() => finishPhase());
+
+  // Tick every 250ms using the absolute end time so background tabs stay accurate.
+  useEffect(() => {
+    if (!running || endsAt === null) return;
+    const tick = () => {
+      const r = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      setRemaining(r);
+      if (r <= 0) {
+        onPhaseEnd();
+      }
+    };
+    tick();
+    const id = window.setInterval(tick, 250);
+    return () => window.clearInterval(id);
+  }, [running, endsAt]);
 
   function addTask() {
     const text = newTaskText.trim();

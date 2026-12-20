@@ -79,7 +79,7 @@ function SeoContent() {
       <h2>PNG vs JPG</h2>
       <p>
         <strong>PNG</strong> is lossless — exactly what the decoder produced —
-        making it the right choice when you'll edit the frames or print them.{" "}
+        making it the right choice when you&apos;ll edit the frames or print them.{" "}
         <strong>JPG</strong> is much smaller and good enough for previews,
         thumbnails, and storyboards. Pick PNG by default and switch to JPG only
         if file size is a problem.

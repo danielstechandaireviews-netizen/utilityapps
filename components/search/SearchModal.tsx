@@ -172,7 +172,6 @@ export function SearchModal() {
       // Reset on short query — fires only when query changes, not in a loop.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSuggestion(EMPTY_SUGGESTION);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setAiLoading(false);
       return;
     }

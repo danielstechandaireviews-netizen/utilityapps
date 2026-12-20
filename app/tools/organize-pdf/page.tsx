@@ -71,7 +71,7 @@ function SeoContent() {
       </p>
       <h2>How the underlying copy works</h2>
       <p>
-        Pages are copied byte-for-byte from the source PDF into a fresh document with pdf-lib's
+        Pages are copied byte-for-byte from the source PDF into a fresh document with pdf-lib&apos;s
         <code>copyPages</code>. That means the visual result is identical to the source — no
         re-rendering, no quality loss, no swelling file size. Deleting pages produces a smaller
         file proportional to the pages you removed.

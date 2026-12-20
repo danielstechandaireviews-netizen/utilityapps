@@ -98,7 +98,6 @@ export function SleepCycleCalculator() {
   const [hydrated, setHydrated] = useState(false);
 
   // Hydrate from localStorage once on mount.
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
     const saved = readPersisted();
     if (saved) {
@@ -182,7 +181,7 @@ export function SleepCycleCalculator() {
             </span>
           </div>
           <p className="mt-1.5 text-xs text-surface-500 dark:text-surface-400">
-            Average is about 14 minutes — adjust to what's typical for you.
+            Average is about 14 minutes — adjust to what&apos;s typical for you.
           </p>
         </label>
       </div>

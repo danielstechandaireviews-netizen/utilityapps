@@ -76,9 +76,9 @@ function SeoContent() {
 
       <h2>Why this is instant</h2>
       <p>
-        The muter doesn't re-encode the video. It uses ffmpeg's stream-copy
+        The muter doesn&apos;t re-encode the video. It uses ffmpeg&apos;s stream-copy
         mode (<code>-c copy -an</code>) which simply repackages the video
-        track into a new container and drops the audio stream. There's no
+        track into a new container and drops the audio stream. There&apos;s no
         quality loss because no encoding is performed — and the operation
         runs at file-copy speed regardless of how long the video is.
       </p>

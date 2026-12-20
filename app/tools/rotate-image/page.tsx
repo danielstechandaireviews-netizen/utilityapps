@@ -120,8 +120,8 @@ function SeoContent() {
 
       <h2>Bulk download as a ZIP</h2>
       <p>
-        For batches of 2 or more, the Download button switches to "Download
-        all as ZIP" so the rotated files land in your downloads folder as a
+        For batches of 2 or more, the Download button switches to &quot;Download
+        all as ZIP&quot; so the rotated files land in your downloads folder as a
         single archive. Single-file batches download straight away with the
         original name plus a <code>-rotated</code> suffix.
       </p>

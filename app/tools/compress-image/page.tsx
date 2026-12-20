@@ -105,7 +105,7 @@ function SeoContent() {
       <h2>Lossy vs lossless compression</h2>
       <p>
         <strong>Lossless</strong> compression squeezes out only data the
-        decoder doesn't need — repeated bytes, unused colour entries, redundant
+        decoder doesn&apos;t need — repeated bytes, unused colour entries, redundant
         markup. Pixel values are preserved exactly, so the result is bit-for-bit
         identical to the original on screen. PNG and SVG support lossless
         workflows; the trade-off is that file size reductions are usually
@@ -116,7 +116,7 @@ function SeoContent() {
         information your eye is unlikely to notice — high-frequency colour
         detail, very small luminance variations, areas of nearly-uniform
         colour. JPG, WebP and AVIF were designed for this. With a quality
-        setting between 70 and 85 you'll typically see file sizes drop by
+        setting between 70 and 85 you&apos;ll typically see file sizes drop by
         50–90% with no perceptible quality loss. Push the slider lower for
         aggressive savings on thumbnails and previews; push it higher for
         archival masters and prints.
@@ -125,12 +125,12 @@ function SeoContent() {
       <h2>Choosing the right output format</h2>
       <p>
         For photographs and screenshots full of detail, <strong>JPG</strong>{" "}
-        remains the safe default — it's universally supported and very
+        remains the safe default — it&apos;s universally supported and very
         efficient at quality settings of 75 and above. For photos on
         modern sites where bytes matter most, <strong>WebP</strong> is the
         better choice: it produces 25–35% smaller files than JPG at the same
         visual quality. Reserve <strong>PNG</strong> for graphics that need
-        sharp edges, transparency, or pixel-perfect text — but if you don't
+        sharp edges, transparency, or pixel-perfect text — but if you don&apos;t
         need transparency, converting a PNG screenshot to WebP can shrink it
         by 80% or more.
       </p>
@@ -138,10 +138,10 @@ function SeoContent() {
       <h2>Privacy by default</h2>
       <p>
         Because everything runs locally, none of your files ever touch our
-        servers — there's no upload step, no temporary storage, and no
+        servers — there&apos;s no upload step, no temporary storage, and no
         analytics on the file contents. That makes this compressor safe to use
         for personal photos, screenshots of internal tools, draft client work,
-        or anything else you wouldn't want sitting on a third-party server.
+        or anything else you wouldn&apos;t want sitting on a third-party server.
         The only thing we collect is anonymous tool-visit counts, the same as
         every other page on the site.
       </p>

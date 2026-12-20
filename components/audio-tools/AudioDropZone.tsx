@@ -199,7 +199,6 @@ export function AudioDropZone({
                 </p>
               )}
               {!preview.error && (
-                /* eslint-disable-next-line jsx-a11y/media-has-caption */
                 <audio src={preview.url} controls className="mt-2 w-full" />
               )}
             </div>

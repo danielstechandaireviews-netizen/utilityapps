@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useId, useState } from "react";
 
 import { PLACES, PLACES_BY_IATA, type TravelPlace } from "@/lib/travelData";
 
@@ -28,9 +28,13 @@ export function PlacePicker({
   const expected = value ? `${value.city} (${value.iata})` : "";
   const [text, setText] = useState(expected);
 
-  useEffect(() => {
+  // Reset the text when the selected value changes from outside
+  // (adjusting state during render instead of in an effect).
+  const [prevExpected, setPrevExpected] = useState(expected);
+  if (expected !== prevExpected) {
+    setPrevExpected(expected);
     setText(expected);
-  }, [expected]);
+  }
 
   const handleChange = (v: string) => {
     setText(v);

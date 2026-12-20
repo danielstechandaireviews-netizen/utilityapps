@@ -84,16 +84,16 @@ function SeoContent() {
         photographs. Every browser, every email client, every CMS and every
         social network accepts it — making it the safest target format when
         you need a file that just works. JPGs are also smaller than PNGs for
-        photographic content thanks to the format's efficient lossy
+        photographic content thanks to the format&apos;s efficient lossy
         compression, which lets you trade a tiny amount of perceptual
         quality for a big drop in file size.
       </p>
 
       <h2>What this tool handles</h2>
       <ul>
-        <li><strong>PNG → JPG:</strong> dramatic size savings on screenshots and photos that don't need transparency.</li>
-        <li><strong>WEBP → JPG:</strong> useful when an older system or app doesn't recognise WEBP.</li>
-        <li><strong>HEIC → JPG:</strong> the format iPhones save in by default — many tools still can't open it.</li>
+        <li><strong>PNG → JPG:</strong> dramatic size savings on screenshots and photos that don&apos;t need transparency.</li>
+        <li><strong>WEBP → JPG:</strong> useful when an older system or app doesn&apos;t recognise WEBP.</li>
+        <li><strong>HEIC → JPG:</strong> the format iPhones save in by default — many tools still can&apos;t open it.</li>
         <li><strong>GIF → JPG:</strong> grabs the first frame as a static photo.</li>
         <li><strong>SVG → JPG:</strong> rasterises a vector at its current size.</li>
         <li><strong>BMP, TIFF → JPG:</strong> handy for legacy scanner output and Windows clipboard images.</li>
@@ -101,7 +101,7 @@ function SeoContent() {
 
       <h2>Background colour for transparent images</h2>
       <p>
-        JPG can't store an alpha channel — every pixel is fully opaque. When
+        JPG can&apos;t store an alpha channel — every pixel is fully opaque. When
         a PNG, WEBP or SVG with transparency is converted, the transparent
         pixels are filled with whatever background colour you pick. The
         default is white, which works for most documents and bright
@@ -116,7 +116,7 @@ function SeoContent() {
       </p>
       <ul>
         <li><strong>95–100:</strong> archival or master copies — virtually identical to source.</li>
-        <li><strong>85–94:</strong> the standard "looks great everywhere" range. Default is 92.</li>
+        <li><strong>85–94:</strong> the standard &quot;looks great everywhere&quot; range. Default is 92.</li>
         <li><strong>70–84:</strong> noticeable savings; visible artefacts only on flat colour areas.</li>
         <li><strong>40–69:</strong> aggressive — smudgy edges and blocking become visible.</li>
         <li><strong>1–39:</strong> for thumbnails or extreme bandwidth-constrained use cases only.</li>
@@ -128,7 +128,7 @@ function SeoContent() {
         browser. Files never touch our servers, and the tool keeps working
         if you go offline mid-session. That makes it safe to convert
         passport photos, screenshots of internal dashboards, scanned
-        documents, and anything else you wouldn't want sitting on a
+        documents, and anything else you wouldn&apos;t want sitting on a
         third-party host.
       </p>
     </article>

@@ -338,7 +338,7 @@ export function BlurFace() {
     } finally {
       setIsProcessing(false);
     }
-  }, [blurIntensity, blurShape, file?.type, imageDims, regions, resultUrl]);
+  }, [blurIntensity, blurShape, file, imageDims, regions, resultUrl]);
 
   // ───── Region management ─────
   const removeRegion = (id: string) =>

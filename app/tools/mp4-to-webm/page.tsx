@@ -85,7 +85,7 @@ function SeoContent() {
 
       <h2>VP8 vs VP9</h2>
       <p>
-        This tool uses VP8 because it's the codec guaranteed to be present in
+        This tool uses VP8 because it&apos;s the codec guaranteed to be present in
         every build of ffmpeg.wasm — VP9 support depends on how the WASM core
         was compiled. For the file-size and quality differences most users will
         see, VP8 is fine; switch to VP9 in a desktop editor if you have a

@@ -271,7 +271,7 @@ export function WatermarkImage() {
   });
   const [imageWatermarkFile, setImageWatermarkFile] = useState<File | null>(null);
   const [imageWatermarkUrl, setImageWatermarkUrl] = useState<string | null>(null);
-  const imageWatermarkElRef = useRef<HTMLImageElement | null>(null);
+  const [imageWatermarkEl, setImageWatermarkEl] = useState<HTMLImageElement | null>(null);
 
   const [position, setPosition] = useState<Position>("bottom-right");
   const [margin, setMargin] = useState(4);
@@ -338,7 +338,7 @@ export function WatermarkImage() {
       // Preload into an HTMLImageElement so we can draw it.
       const img = new Image();
       img.onload = () => {
-        imageWatermarkElRef.current = img;
+        setImageWatermarkEl(img);
       };
       img.src = url;
     },
@@ -398,7 +398,7 @@ export function WatermarkImage() {
       drawWatermark(canvas, ctx, {
         type: watermarkType,
         text: textOptions,
-        imageEl: imageWatermarkElRef.current,
+        imageEl: imageWatermarkEl,
         position,
         margin,
         opacity,
@@ -408,6 +408,7 @@ export function WatermarkImage() {
     }, 300);
     return () => window.clearTimeout(t);
   }, [
+    imageWatermarkEl,
     imageWatermarkUrl,
     margin,
     opacity,
@@ -423,7 +424,7 @@ export function WatermarkImage() {
   const applyAll = useCallback(async () => {
     if (files.length === 0 || isProcessing) return;
     if (watermarkType === "text" && !textOptions.text.trim()) return;
-    if (watermarkType === "image" && !imageWatermarkElRef.current) return;
+    if (watermarkType === "image" && !imageWatermarkEl) return;
 
     setIsProcessing(true);
     setProgress(0);
@@ -461,7 +462,7 @@ export function WatermarkImage() {
             drawWatermark(canvas, ctx, {
               type: watermarkType,
               text: scaledText,
-              imageEl: imageWatermarkElRef.current,
+              imageEl: imageWatermarkEl,
               position,
               margin,
               opacity,
@@ -500,7 +501,7 @@ export function WatermarkImage() {
     }
   }, [
     files,
-    imageWatermarkElRef,
+    imageWatermarkEl,
     isProcessing,
     margin,
     opacity,
@@ -540,7 +541,7 @@ export function WatermarkImage() {
     hasFiles &&
     !isProcessing &&
     ((watermarkType === "text" && !!textOptions.text.trim()) ||
-      (watermarkType === "image" && !!imageWatermarkElRef.current));
+      (watermarkType === "image" && !!imageWatermarkEl));
 
   return (
     <div className="space-y-6">

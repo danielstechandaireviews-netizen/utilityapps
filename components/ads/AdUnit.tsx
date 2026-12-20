@@ -97,7 +97,7 @@ export function AdUnit({ slot, format = "horizontal", layoutKey, className }: Pr
       data-ad-format={format}
       aria-label="Advertisement"
     >
-      {/* eslint-disable-next-line jsx-a11y/aria-role */}
+      { }
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}

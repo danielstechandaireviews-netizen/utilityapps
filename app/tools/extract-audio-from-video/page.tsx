@@ -90,7 +90,7 @@ function SeoContent() {
         This is not a YouTube or streaming downloader. The tool only works on
         video files you already have — screen recordings, phone clips, podcast
         exports, interview footage. To download from a streaming site, use that
-        platform's official download feature or a desktop app.
+        platform&apos;s official download feature or a desktop app.
       </p>
     </article>
   );

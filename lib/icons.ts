@@ -60,6 +60,7 @@ import {
   LayoutGrid,
   Link2,
   type LucideIcon,
+  type LucideProps,
   Luggage,
   Mail,
   Map,
@@ -105,6 +106,7 @@ import {
   Waves,
   ZoomIn,
 } from "lucide-react";
+import { createElement } from "react";
 
 const ICONS: Record<string, LucideIcon> = {
   ArrowLeftRight,
@@ -216,4 +218,13 @@ const ICONS: Record<string, LucideIcon> = {
 
 export function getIcon(name: string): LucideIcon {
   return ICONS[name] ?? Sparkles;
+}
+
+/**
+ * Renders the icon registered under `name`. Prefer this over
+ * `const Icon = getIcon(name)` inside a component: the React Compiler treats a
+ * component chosen during render as a new component type on every render.
+ */
+export function ToolIcon({ name, ...props }: { name: string } & LucideProps) {
+  return createElement(getIcon(name), props);
 }

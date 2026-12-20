@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, FileText, Grid2X2 } from "lucide-react";
 
 import { CalendlyLink } from "@/components/studio/CalendlyButton";
-import { SITE_CONFIG } from "@/lib/utils";
 
 const TITLE = "Thanks — We'll Be in Touch";
 

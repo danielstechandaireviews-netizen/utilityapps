@@ -65,9 +65,7 @@ interface LanguageDetectorStatic {
 }
 
 declare global {
-  // eslint-disable-next-line no-var
   var Translator: TranslatorStatic | undefined;
-  // eslint-disable-next-line no-var
   var LanguageDetector: LanguageDetectorStatic | undefined;
 }
 

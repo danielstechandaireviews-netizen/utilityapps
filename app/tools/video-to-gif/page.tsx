@@ -90,7 +90,7 @@ function SeoContent() {
       <h2>Why the palette pass matters</h2>
       <p>
         GIFs only support 256 colours per frame. Without a palette pass, the
-        result looks dithered and washed out. This tool uses ffmpeg's two-step
+        result looks dithered and washed out. This tool uses ffmpeg&apos;s two-step
         palette workflow (palettegen → paletteuse with Bayer dithering) so
         gradients, faces, and brand colours render cleanly.
       </p>

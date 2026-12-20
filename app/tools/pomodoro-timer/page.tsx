@@ -74,11 +74,11 @@ function SeoContent() {
       <h2>Why it works</h2>
       <p>
         Three reasons. First, the strict time-box reduces decision fatigue —
-        you don't have to decide whether you're tired or want to switch tasks,
+        you don&apos;t have to decide whether you&apos;re tired or want to switch tasks,
         you just commit to 25 more minutes. Second, the upcoming break makes
         focused work feel finite, which is psychologically much easier than
-        "work until done". Third, the task log forces honest estimates: when
-        you see a "30 minute" task actually took six Pomodoros, your future
+        &quot;work until done&quot;. Third, the task log forces honest estimates: when
+        you see a &quot;30 minute&quot; task actually took six Pomodoros, your future
         estimates calibrate fast.
       </p>
 
@@ -89,12 +89,12 @@ function SeoContent() {
         recovery. Programmers who need deep concentration often use 50 / 10
         intervals; designers and writers who want frequent context switches
         sometimes prefer 15 / 3. Open Settings and adjust to whatever
-        rhythm matches the work you're doing.
+        rhythm matches the work you&apos;re doing.
       </p>
 
       <h2>Privacy and data</h2>
       <p>
-        Your tasks and Pomodoro counts are stored only in your browser's local
+        Your tasks and Pomodoro counts are stored only in your browser&apos;s local
         storage on this device — nothing is sent to a server. Clearing browser
         data wipes them. The timer itself uses absolute timestamps so it stays
         accurate even when the browser throttles a background tab.

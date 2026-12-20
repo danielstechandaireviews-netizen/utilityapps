@@ -7,7 +7,7 @@ import { ToolCard } from "@/components/tools/ToolCard";
 import { ToolFAQ, type FAQItem } from "@/components/tools/ToolFAQ";
 import { ToolRatingBadge } from "@/components/tools/ToolRatingBadge";
 import { ToolVsLinks } from "@/components/tools/ToolVsLinks";
-import { getIcon } from "@/lib/icons";
+import { ToolIcon } from "@/lib/icons";
 import {
   DESIGN_TOOL_PUBLISHED,
   getDesignFeatureList,
@@ -54,7 +54,6 @@ export async function DesignToolShell({
   className,
 }: DesignToolShellProps) {
   const tool = TOOLS_BY_ID[toolId];
-  const Icon = getIcon(tool?.icon ?? "Palette");
   const related = getRelatedDesignTools(toolId);
   const steps = howToSteps ?? getDesignHowTo(toolId);
   const rating = await getCachedToolRating(toolId);
@@ -77,7 +76,7 @@ export async function DesignToolShell({
           className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-md"
           style={{ background: "linear-gradient(135deg, #F43F5E, #BE123C)" }}
         >
-          <Icon className="h-7 w-7" />
+          <ToolIcon name={tool?.icon ?? "Palette"} className="h-7 w-7" />
         </span>
         <div className="flex-1 space-y-3">
           <h1 className="text-3xl font-bold tracking-tight text-surface-900 sm:text-4xl dark:text-white">

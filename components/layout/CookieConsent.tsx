@@ -18,7 +18,6 @@ export function CookieConsent() {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       if (!stored) setVisible(true);
     } catch {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setVisible(true);
     }
   }, []);

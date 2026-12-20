@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ChevronRight,
-  CheckCircle2,
   DollarSign,
   Mail,
   ShieldCheck,
@@ -290,7 +289,7 @@ export default function EmailSignatureGeneratorPage() {
                 or forward again. For a founder or freelancer, that signature
                 is often the second-most-visited piece of information about
                 you after your website — quietly reinforcing who you are,
-                where you work, and how to book more of your time. It's also
+                where you work, and how to book more of your time. It&apos;s also
                 the difference between an email that reads as personal and one
                 that reads as spam: recipients trust senders who look
                 identifiably human and identifiably corporate at the same
@@ -302,16 +301,16 @@ export default function EmailSignatureGeneratorPage() {
             title="What makes an email signature render correctly"
             body={
               <>
-                Email is not the web. Most mail clients don't support modern
+                Email is not the web. Most mail clients don&apos;t support modern
                 HTML or CSS — Outlook desktop still renders HTML using
-                Microsoft Word's engine, Gmail strips <code>&lt;style&gt;</code>{" "}
+                Microsoft Word&apos;s engine, Gmail strips <code>&lt;style&gt;</code>{" "}
                 blocks and classes on load, and Yahoo drops arbitrary
                 attributes. To get a signature that renders identically across
                 every client, everything has to be built with the subset of
                 HTML they all agree on: nested{" "}
                 <code>&lt;table&gt;</code> elements for layout (no{" "}
                 <code>&lt;div&gt;</code>, no flexbox, no grid), every style
-                inline on the element (<code>style="…"</code>, never a{" "}
+                inline on the element (<code>style=&quot;…&quot;</code>, never a{" "}
                 <code>&lt;style&gt;</code> block), only web-safe fonts, and
                 explicit width and height attributes on every image. This tool
                 emits exactly that markup for you.
@@ -353,7 +352,7 @@ export default function EmailSignatureGeneratorPage() {
                   tight on your face.
                 </li>
                 <li>
-                  Don't use huge images. A 200-pixel headshot at 40 KB reads
+                  Don&apos;t use huge images. A 200-pixel headshot at 40 KB reads
                   as sharp on retina screens; a 2 MB image bloats every reply
                   chain and gets stripped by corporate mail gateways.
                 </li>
@@ -370,7 +369,7 @@ export default function EmailSignatureGeneratorPage() {
             body={
               <ul className="mt-1 space-y-2 pl-5 [list-style:disc]">
                 <li>
-                  <strong>Using Google Fonts</strong> — they don't work in
+                  <strong>Using Google Fonts</strong> — they don&apos;t work in
                   email. Every client either ignores them or falls back to a
                   system default, so your carefully-chosen typography reads
                   as Arial to most of your recipients. Stick to web-safe
@@ -396,7 +395,7 @@ export default function EmailSignatureGeneratorPage() {
                 <li>
                   <strong>External stylesheets</strong> — Gmail strips{" "}
                   <code>&lt;link&gt;</code> tags at load. Any styles that
-                  aren't inline on the element get dropped. Inline every
+                  aren&apos;t inline on the element get dropped. Inline every
                   single style.
                 </li>
               </ul>
@@ -459,7 +458,7 @@ export default function EmailSignatureGeneratorPage() {
                     className="flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-sm"
                     style={{ backgroundColor: cat?.color ?? "#0066FF" }}
                   >
-                    {/* eslint-disable-next-line react-hooks/static-components */}
+                    { }
                     <Ico className="h-5 w-5" />
                   </span>
                   <h3 className="mt-3 text-sm font-semibold text-surface-900 group-hover:text-primary-600 dark:text-white dark:group-hover:text-primary-400">

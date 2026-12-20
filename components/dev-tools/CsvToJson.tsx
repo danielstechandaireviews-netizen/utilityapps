@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -81,14 +81,13 @@ export function CsvToJson() {
   const [autoDetect, setAutoDetect] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (autoDetect) setSep(detectSeparator(input));
-  }, [input, autoDetect]);
+  // Derived rather than synced through an effect: auto-detect follows the input.
+  const effectiveSep: Sep = autoDetect ? detectSeparator(input) : sep;
 
   const result = useMemo(() => {
     if (!input.trim()) return { json: "", error: null as string | null };
     try {
-      const rows = parseCsv(input, sep);
+      const rows = parseCsv(input, effectiveSep);
       if (rows.length === 0) return { json: "[]", error: null };
       const [headers, ...body] = hasHeaders ? [rows[0], ...rows.slice(1)] : [
         rows[0].map((_, i) => `column${i + 1}`),
@@ -105,7 +104,7 @@ export function CsvToJson() {
     } catch (e) {
       return { json: "", error: e instanceof Error ? e.message : "Parse failed." };
     }
-  }, [input, sep, hasHeaders]);
+  }, [input, effectiveSep, hasHeaders]);
 
   const handleCopy = async () => {
     if (!result.json) return;
@@ -131,13 +130,17 @@ export function CsvToJson() {
             <input
               type="checkbox"
               checked={autoDetect}
-              onChange={(e) => setAutoDetect(e.target.checked)}
+              onChange={(e) => {
+                // Keep the detected separator selected when switching to manual.
+                if (!e.target.checked) setSep(detectSeparator(input));
+                setAutoDetect(e.target.checked);
+              }}
               className="h-4 w-4 accent-primary-600"
             />
             Auto-detect separator
           </label>
           <select
-            value={sep}
+            value={effectiveSep}
             onChange={(e) => {
               setAutoDetect(false);
               setSep(e.target.value as Sep);

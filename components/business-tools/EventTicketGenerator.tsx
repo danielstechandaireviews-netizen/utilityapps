@@ -567,10 +567,10 @@ function CheckInQrSection({
         <div className="flex items-start gap-2 rounded-2xl border border-primary-200 bg-primary-50/60 p-3 text-xs text-primary-900 dark:border-primary-500/40 dark:bg-primary-500/10 dark:text-primary-100">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <p>
-            The QR code contains this ticket's unique ID. To check people in,{" "}
+            The QR code contains this ticket&apos;s unique ID. To check people in,{" "}
             <strong>scan the code and match the ID against your guest list</strong> —
             or use Verification URL mode to link to your own system. This tool
-            creates tickets; it doesn't run the door check-in.
+            creates tickets; it doesn&apos;t run the door check-in.
           </p>
         </div>
 
@@ -775,7 +775,6 @@ function formatTime(t: string): string {
   return t;
 }
 
-// eslint-disable-next-line @next/next/no-img-element
 const QrImg = ({ src, size = 96 }: { src: string; size?: number }) =>
   src ? (
     // eslint-disable-next-line @next/next/no-img-element

@@ -18,7 +18,6 @@ import {
   ChevronDown,
   Clipboard,
   Contact,
-  Copy,
   Download,
   Eye,
   EyeOff,
@@ -329,7 +328,7 @@ function TypeSelector({
     <section className="rounded-3xl border border-surface-200 bg-white p-5 dark:border-surface-800 dark:bg-surface-900">
       <header className="mb-3">
         <h3 className="text-sm font-semibold text-surface-900 dark:text-white">
-          What's the QR for?
+          What&apos;s the QR for?
         </h3>
         <p className="mt-0.5 text-xs text-surface-500 dark:text-surface-400">
           Pick a content type — scanners switch UX (add contact, join WiFi, open Maps) based on which you choose.
@@ -414,7 +413,7 @@ function FieldsForm({
         ))}
         {type.id === "whatsapp" && (
           <p className="rounded-xl border border-primary-200 bg-primary-50 px-3 py-2 text-[11px] text-primary-800 dark:border-primary-500/40 dark:bg-primary-500/10 dark:text-primary-200">
-            Include the country code (e.g. <code>+2348037723164</code>) with no spaces or dashes — WhatsApp's link format requires it.
+            Include the country code (e.g. <code>+2348037723164</code>) with no spaces or dashes — WhatsApp&apos;s link format requires it.
           </p>
         )}
       </div>
@@ -1164,7 +1163,7 @@ function ScannabilityReminder() {
       <p className="flex items-start gap-2">
         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success-600 dark:text-success-400" />
         <span>
-          <strong>Test your QR code before printing</strong> — scan it with your phone camera to confirm it works. Keep good contrast between the code and the background, and don't shrink below ~2 cm when printed.
+          <strong>Test your QR code before printing</strong> — scan it with your phone camera to confirm it works. Keep good contrast between the code and the background, and don&apos;t shrink below ~2 cm when printed.
         </span>
       </p>
     </section>

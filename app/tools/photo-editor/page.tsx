@@ -84,7 +84,7 @@ function SeoContent() {
         same canvas-based engine that powers many commercial design tools.
         Open a photo, add text and stickers, drop in a frame, apply
         Instagram-style filters, fine-tune the brightness and contrast, draw
-        on top with a brush, then download a PNG, JPG or WEBP. There's no
+        on top with a brush, then download a PNG, JPG or WEBP. There&apos;s no
         signup, no upload step, and no quota.
       </p>
 
@@ -105,7 +105,7 @@ function SeoContent() {
         site records is an anonymous tool-visit count, the same as every
         other tool here. That makes the editor safe for sensitive material:
         passport-style photos, internal screenshots, draft client work, and
-        anything else you wouldn't want sitting on a third-party host.
+        anything else you wouldn&apos;t want sitting on a third-party host.
       </p>
 
       <h2>How undo and redo work</h2>

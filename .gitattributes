@@ -1,0 +1,4 @@
+# Keep LF in the working tree on every OS. With CRLF checkouts (Windows
+# core.autocrlf=true) contentlayer fails to parse the YAML frontmatter of
+# every post in content/blog and the blog builds with zero documents.
+* text=auto eol=lf
